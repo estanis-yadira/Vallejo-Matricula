@@ -1,6 +1,8 @@
 package Horario;
 
 import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.List;
 import javax.swing.JTable;
 import javax.swing.table.DefaultTableModel;
 
@@ -16,6 +18,41 @@ public class ListaHorario implements Serializable {
     }
 
     public static final String[] TITULOS = {"N.º", "Año", "Grado", "Salón", "Curso", "DNI Docente", "Día", "Hora Inicio", "Hora Fin"};
+
+    public Nodo BuscarPorCodigo(String codigo) {
+        Nodo aux = ini;
+        while (aux != null && !codigo.equals(aux.hor.getCodigo())) {
+            aux = aux.sig;
+        }
+        return aux;
+    }
+
+    public String GenerarCodigo() {
+        int max = 0;
+        Nodo aux = ini;
+        while (aux != null) {
+            String c = aux.hor.getCodigo();
+            if (c != null && c.startsWith("HOR")) {
+                try {
+                    max = Math.max(max, Integer.parseInt(c.substring(3)));
+                } catch (NumberFormatException ex) {
+                }
+            }
+            aux = aux.sig;
+        }
+        return String.format("HOR%03d", max + 1);
+    }
+
+    // Para los horarios guardados antes de que existiera el código
+    public void AsignarCodigosFaltantes() {
+        Nodo aux = ini;
+        while (aux != null) {
+            if (aux.hor.getCodigo() == null || aux.hor.getCodigo().isEmpty()) {
+                aux.hor.setCodigo(GenerarCodigo());
+            }
+            aux = aux.sig;
+        }
+    }
 
     public void MostrarLista(JTable tabla, ListaHorario lista) {
         DefaultTableModel mt = crearModelo();
@@ -88,5 +125,15 @@ public class ListaHorario implements Serializable {
                 }
             }
         }
+    }
+
+    public List<Horario> ObtenerTodos() {
+        List<Horario> todos = new ArrayList<>();
+        Nodo aux = ini;
+        while (aux != null) {
+            todos.add(aux.hor);
+            aux = aux.sig;
+        }
+        return todos;
     }
 }

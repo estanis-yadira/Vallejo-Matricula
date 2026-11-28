@@ -6,6 +6,7 @@ import java.awt.event.ActionEvent;
 import Modelo.*;
 import Estudiantes.*;
 import Vistas.Paneles.*;
+import Vistas.Utilidades.ComboUtil;
 
 /**
  *
@@ -43,7 +44,7 @@ public class ControladorReportes implements ActionListener {
                 ? vista.cbAñoLectivo.getSelectedItem().toString().trim() : "Todos";
         String grado = vista.cbGrado.getSelectedItem() != null
                 ? vista.cbGrado.getSelectedItem().toString().trim() : "Todos";
-        String salon = vista.txtCodigoSalon.getText().trim();
+        String salon = ComboUtil.valor(vista.cboSalon);
 
         ProcesoMatriculas.mostrarReporte(
                 vista.tblReportes, arregloMatriculas, arregloEstudiantes, anio, grado, salon);

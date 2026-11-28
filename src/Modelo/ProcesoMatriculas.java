@@ -1,4 +1,3 @@
-
 package Modelo;
 
 import Estudiantes.Estudiante;
@@ -10,9 +9,10 @@ import javax.swing.table.DefaultTableModel;
  * @author milag
  */
 public class ProcesoMatriculas {
-    public static final String[] TITULOS_MATRICULA = {"N.º", "Código", "DNI Estudiante", "Año Lectivo","Grado", "Salón", "Fecha", "Estado"};
 
-    public static final String[] TITULOS_REPORTE = {"N.º", "DNI", "Estudiante", "Apoderado", "Teléfono","Año Lectivo", "Grado", "Salón", "Fecha Matrícula"};
+    public static final String[] TITULOS_MATRICULA = {"N.º", "Código", "DNI Estudiante", "Año Lectivo", "Grado", "Salón", "Fecha", "Estado"};
+
+    public static final String[] TITULOS_REPORTE = {"N.º", "DNI", "Estudiante", "Apoderado", "Teléfono", "Año Lectivo", "Grado", "Salón", "Fecha Matrícula"};
 
     public static String generarCodigo(ArregloMatriculas arreglo, String anioLectivo) {
         int correlativo = arreglo.getCantidad() + 1;
@@ -90,11 +90,15 @@ public class ProcesoMatriculas {
             sb.append(a.trim());
         }
         if (b != null && !b.trim().isEmpty()) {
-            if (sb.length() > 0) sb.append(" ");
+            if (sb.length() > 0) {
+                sb.append(" ");
+            }
             sb.append(b.trim());
         }
         if (c != null && !c.trim().isEmpty()) {
-            if (sb.length() > 0) sb.append(" ");
+            if (sb.length() > 0) {
+                sb.append(" ");
+            }
             sb.append(c.trim());
         }
         return sb.toString();

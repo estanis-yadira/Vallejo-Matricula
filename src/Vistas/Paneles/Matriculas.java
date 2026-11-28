@@ -2,6 +2,8 @@ package Vistas.Paneles;
 
 import Vistas.Utilidades.EstiloTabla;
 import Controlador.ControladorMatriculas;
+import Vistas.Utilidades.Catalogos;
+import Vistas.Utilidades.ComboUtil;
 import Vistas.Utilidades.EstiloTabla;
 
 /**
@@ -17,6 +19,10 @@ public class Matriculas extends javax.swing.JPanel {
         
         initComponents();
         EstiloTabla.aplicar(tblMatriculas);
+        ComboUtil.alMostrar(this, () -> {
+            ComboUtil.cargar(cboBuscarEstudiante, Catalogos.estudiantes(), "Todos los estudiantes");
+            ComboUtil.cargar(cboSalon, Catalogos.salones(), "Seleccione un salon");
+        });
         new ControladorMatriculas(this);
     }
 
@@ -34,7 +40,6 @@ public class Matriculas extends javax.swing.JPanel {
         jPanel1 = new javax.swing.JPanel();
         jLabel4 = new javax.swing.JLabel();
         jLabel6 = new javax.swing.JLabel();
-        txtCodigoSalon = new javax.swing.JTextField();
         cbGrado = new javax.swing.JComboBox<>();
         jLabel3 = new javax.swing.JLabel();
         cbAñoLectivo = new javax.swing.JComboBox<>();
@@ -42,13 +47,13 @@ public class Matriculas extends javax.swing.JPanel {
         jLabel7 = new javax.swing.JLabel();
         btnCancelar = new javax.swing.JButton();
         btnGuardar = new javax.swing.JButton();
+        cboSalon = new javax.swing.JComboBox<>();
         jPanel2 = new javax.swing.JPanel();
         jScrollPane2 = new javax.swing.JScrollPane();
         tblMatriculas = new javax.swing.JTable();
         btnEditar = new javax.swing.JButton();
         btnEliminar = new javax.swing.JButton();
         jLabel17 = new javax.swing.JLabel();
-        txtBuscarDni = new javax.swing.JTextField();
         btnConsultar = new javax.swing.JButton();
         jPanel3 = new javax.swing.JPanel();
         lblEstudiante = new javax.swing.JLabel();
@@ -56,6 +61,7 @@ public class Matriculas extends javax.swing.JPanel {
         jLabel5 = new javax.swing.JLabel();
         lblApoderado = new javax.swing.JLabel();
         lblNombreApod = new javax.swing.JLabel();
+        cboBuscarEstudiante = new javax.swing.JComboBox<>();
 
         setBackground(new java.awt.Color(244, 247, 249));
         setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -81,23 +87,23 @@ public class Matriculas extends javax.swing.JPanel {
         jLabel6.setForeground(new java.awt.Color(103, 115, 124));
         jLabel6.setText("Código del salón:");
 
-        txtCodigoSalon.setForeground(new java.awt.Color(138, 149, 156));
-        txtCodigoSalon.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(207, 216, 222)));
-
+        cbGrado.setBackground(new java.awt.Color(255, 255, 255));
         cbGrado.setFont(new java.awt.Font("Segoe UI Emoji", 0, 12)); // NOI18N
-        cbGrado.setForeground(new java.awt.Color(138, 149, 156));
+        cbGrado.setForeground(new java.awt.Color(51, 51, 51));
         cbGrado.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Primero", "Segundo", "Tercero", "Cuarto", "Quinto", "Sexto" }));
 
         jLabel3.setFont(new java.awt.Font("Segoe UI Emoji", 0, 12)); // NOI18N
         jLabel3.setForeground(new java.awt.Color(103, 115, 124));
         jLabel3.setText("Año lectivo:");
 
+        cbAñoLectivo.setBackground(new java.awt.Color(255, 255, 255));
         cbAñoLectivo.setFont(new java.awt.Font("Segoe UI Emoji", 0, 12)); // NOI18N
-        cbAñoLectivo.setForeground(new java.awt.Color(138, 149, 156));
+        cbAñoLectivo.setForeground(new java.awt.Color(51, 51, 51));
         cbAñoLectivo.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "2026", "2025" }));
 
+        txtFechaMatricula.setBackground(new java.awt.Color(255, 255, 255));
         txtFechaMatricula.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(207, 216, 222)));
-        txtFechaMatricula.setForeground(new java.awt.Color(138, 149, 156));
+        txtFechaMatricula.setForeground(new java.awt.Color(51, 51, 51));
         try {
             txtFechaMatricula.setFormatterFactory(new javax.swing.text.DefaultFormatterFactory(new javax.swing.text.MaskFormatter("##/##/####")));
         } catch (java.text.ParseException ex) {
@@ -110,6 +116,7 @@ public class Matriculas extends javax.swing.JPanel {
         jLabel7.setForeground(new java.awt.Color(103, 115, 124));
         jLabel7.setText("Fecha de matrícula:");
 
+        btnCancelar.setBackground(new java.awt.Color(255, 255, 255));
         btnCancelar.setFont(new java.awt.Font("Segoe UI Emoji", 0, 12)); // NOI18N
         btnCancelar.setForeground(new java.awt.Color(50, 52, 62));
         btnCancelar.setText("Cancelar");
@@ -120,6 +127,10 @@ public class Matriculas extends javax.swing.JPanel {
         btnGuardar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Vistas/Imagenes/guardar.png"))); // NOI18N
         btnGuardar.setText("Guardar");
         btnGuardar.addActionListener(this::btnGuardarActionPerformed);
+
+        cboSalon.setBackground(new java.awt.Color(255, 255, 255));
+        cboSalon.setFont(new java.awt.Font("Segoe UI Emoji", 0, 12)); // NOI18N
+        cboSalon.setForeground(new java.awt.Color(51, 51, 51));
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -142,8 +153,8 @@ public class Matriculas extends javax.swing.JPanel {
                             .addComponent(cbGrado, javax.swing.GroupLayout.PREFERRED_SIZE, 192, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(18, 18, 18)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(txtCodigoSalon, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jLabel6))
+                            .addComponent(jLabel6)
+                            .addComponent(cboSalon, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(18, 18, 18)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jLabel7)
@@ -154,23 +165,25 @@ public class Matriculas extends javax.swing.JPanel {
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGap(18, 18, 18)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                        .addGroup(jPanel1Layout.createSequentialGroup()
+                            .addComponent(jLabel3)
+                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                            .addComponent(cbAñoLectivo, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(cbGrado, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGroup(jPanel1Layout.createSequentialGroup()
+                            .addComponent(jLabel7)
+                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                            .addComponent(txtFechaMatricula, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGroup(jPanel1Layout.createSequentialGroup()
+                            .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                .addComponent(jLabel6)
+                                .addComponent(jLabel4))
+                            .addGap(35, 35, 35)))
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(jLabel3)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(cbAñoLectivo, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(jLabel6)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(txtCodigoSalon, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addComponent(cbGrado, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(jLabel4)
-                        .addGap(35, 35, 35))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(jLabel7)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(txtFechaMatricula, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addGap(20, 20, 20)
+                        .addComponent(cboSalon)))
                 .addGap(18, 18, 18)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnCancelar, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -203,6 +216,7 @@ public class Matriculas extends javax.swing.JPanel {
         btnEditar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Vistas/Imagenes/lapiz-editar.png"))); // NOI18N
         btnEditar.setText("Editar");
 
+        btnEliminar.setBackground(new java.awt.Color(255, 255, 255));
         btnEliminar.setFont(new java.awt.Font("Segoe UI Emoji", 0, 12)); // NOI18N
         btnEliminar.setForeground(new java.awt.Color(50, 52, 62));
         btnEliminar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Vistas/Imagenes/tacho-eliminar.png"))); // NOI18N
@@ -238,13 +252,8 @@ public class Matriculas extends javax.swing.JPanel {
 
         jLabel17.setFont(new java.awt.Font("Segoe UI Emoji", 0, 12)); // NOI18N
         jLabel17.setForeground(new java.awt.Color(103, 115, 124));
-        jLabel17.setText("Buscar por DNI:");
-        add(jLabel17, new org.netbeans.lib.awtextra.AbsoluteConstraints(430, 30, -1, -1));
-
-        txtBuscarDni.setForeground(new java.awt.Color(138, 149, 156));
-        txtBuscarDni.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(207, 216, 222)));
-        txtBuscarDni.setPreferredSize(new java.awt.Dimension(176, 29));
-        add(txtBuscarDni, new org.netbeans.lib.awtextra.AbsoluteConstraints(530, 20, -1, -1));
+        jLabel17.setText("Buscar alumno:");
+        add(jLabel17, new org.netbeans.lib.awtextra.AbsoluteConstraints(410, 30, -1, -1));
 
         btnConsultar.setBackground(new java.awt.Color(58, 139, 155));
         btnConsultar.setFont(new java.awt.Font("Segoe UI Emoji", 1, 12)); // NOI18N
@@ -314,6 +323,11 @@ public class Matriculas extends javax.swing.JPanel {
         );
 
         add(jPanel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 70, 810, 80));
+
+        cboBuscarEstudiante.setBackground(new java.awt.Color(255, 255, 255));
+        cboBuscarEstudiante.setFont(new java.awt.Font("Segoe UI Emoji", 0, 12)); // NOI18N
+        cboBuscarEstudiante.setForeground(new java.awt.Color(51, 51, 51));
+        add(cboBuscarEstudiante, new org.netbeans.lib.awtextra.AbsoluteConstraints(500, 20, 200, 30));
     }// </editor-fold>//GEN-END:initComponents
 
     private void txtFechaMatriculaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtFechaMatriculaActionPerformed
@@ -334,6 +348,8 @@ public class Matriculas extends javax.swing.JPanel {
     public javax.swing.JButton btnGuardar;
     public javax.swing.JComboBox<String> cbAñoLectivo;
     public javax.swing.JComboBox<String> cbGrado;
+    public javax.swing.JComboBox<String> cboBuscarEstudiante;
+    public javax.swing.JComboBox<String> cboSalon;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel17;
     private javax.swing.JLabel jLabel2;
@@ -350,8 +366,6 @@ public class Matriculas extends javax.swing.JPanel {
     public javax.swing.JLabel lblEstudiante;
     public javax.swing.JLabel lblNombreApod;
     public javax.swing.JTable tblMatriculas;
-    public javax.swing.JTextField txtBuscarDni;
-    public javax.swing.JTextField txtCodigoSalon;
     public javax.swing.JFormattedTextField txtFechaMatricula;
     // End of variables declaration//GEN-END:variables
 

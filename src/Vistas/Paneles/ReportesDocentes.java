@@ -1,6 +1,7 @@
 package Vistas.Paneles;
 
 import Vistas.Utilidades.EstiloTabla;
+import Controlador.ControladorReportesDocente;
 
 import Vistas.Utilidades.EstiloTabla;
 
@@ -17,6 +18,7 @@ public class ReportesDocentes extends javax.swing.JPanel {
     public ReportesDocentes() {
         initComponents();
         EstiloTabla.aplicar(tblCursos);
+        new ControladorReportesDocente(this);
     }
 
     /**
@@ -62,15 +64,17 @@ public class ReportesDocentes extends javax.swing.JPanel {
         jLabel4.setForeground(new java.awt.Color(103, 115, 124));
         jLabel4.setText("Docente:");
 
+        cbDocente.setBackground(new java.awt.Color(255, 255, 255));
         cbDocente.setFont(new java.awt.Font("Segoe UI Emoji", 0, 12)); // NOI18N
-        cbDocente.setForeground(new java.awt.Color(138, 149, 156));
+        cbDocente.setForeground(new java.awt.Color(51, 51, 51));
 
         jLabel3.setFont(new java.awt.Font("Segoe UI Emoji", 0, 12)); // NOI18N
         jLabel3.setForeground(new java.awt.Color(103, 115, 124));
         jLabel3.setText("Año lectivo:");
 
+        cbAñoLectivo.setBackground(new java.awt.Color(255, 255, 255));
         cbAñoLectivo.setFont(new java.awt.Font("Segoe UI Emoji", 0, 12)); // NOI18N
-        cbAñoLectivo.setForeground(new java.awt.Color(138, 149, 156));
+        cbAñoLectivo.setForeground(new java.awt.Color(51, 51, 51));
         cbAñoLectivo.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "2026", "2025" }));
 
         btnConsulta.setBackground(new java.awt.Color(58, 139, 155));
@@ -134,10 +138,12 @@ public class ReportesDocentes extends javax.swing.JPanel {
         tblCursos.setGridColor(new java.awt.Color(238, 243, 245));
         jScrollPane2.setViewportView(tblCursos);
 
+        btnExportarExcel.setBackground(new java.awt.Color(255, 255, 255));
         btnExportarExcel.setFont(new java.awt.Font("Segoe UI Emoji", 0, 12)); // NOI18N
         btnExportarExcel.setForeground(new java.awt.Color(50, 52, 62));
         btnExportarExcel.setText("Exportar a Excel");
 
+        btnExportarPDF.setBackground(new java.awt.Color(255, 255, 255));
         btnExportarPDF.setFont(new java.awt.Font("Segoe UI Emoji", 0, 12)); // NOI18N
         btnExportarPDF.setForeground(new java.awt.Color(50, 52, 62));
         btnExportarPDF.setText("Exportar a PDF");

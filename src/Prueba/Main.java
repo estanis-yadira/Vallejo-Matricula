@@ -9,6 +9,5 @@ public class Main {
         login.setTitle("Sistema de matrículas - VallejoMatricula");
         login.setLocationRelativeTo(null);
         login.setVisible(true);
-
     }
 }

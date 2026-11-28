@@ -7,36 +7,37 @@ import Vistas.Utilidades.EstiloTabla;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 import Estudiantes.AlmacenarEstudiantes;
+import Vistas.Utilidades.Catalogos;
+import Vistas.Utilidades.ComboUtil;
 
 public class Estudiantes extends javax.swing.JPanel {
 
     /**
      * Creates new form Dashboard
      */
+    private ArregloEstudiantes arregloEstudiantes;
 
-private ArregloEstudiantes arregloEstudiantes;
+    private String dniOriginal = null;
 
-private String dniOriginal = null;
+    public Estudiantes() {
+        initComponents();
 
+        arregloEstudiantes = AlmacenarEstudiantes.Recuperar();
 
-public Estudiantes() {
-    initComponents();
+        configurarTabla();
+        EstiloTabla.aplicar(tblEstudiantes);
+        actualizarTabla();
+        
+        // Combo de docentes: se llena ahora y cada vez que se muestra el panel
+        ComboUtil.alMostrar(this, ()
+                -> ComboUtil.cargar(cmbBuscarEstudiante, Catalogos.estudiantes(), "Seleccione un estudiante"));
 
-    arregloEstudiantes = AlmacenarEstudiantes.Recuperar();
-
-    configurarTabla();
-    EstiloTabla.aplicar(tblEstudiantes);
-    actualizarTabla();
-
-    jButton1.addActionListener(e -> registrarEstudiante());
-    jButton5.addActionListener(e -> guardarEstudiante());
-    jButton6.addActionListener(e -> cancelarOperacion());
-    jButton2.addActionListener(e -> consultarEstudiante());
-    jButton3.addActionListener(e -> eliminarEstudiante());
-    jButton4.addActionListener(e -> editarEstudiante());
-}
-
-
+        jButton5.addActionListener(e -> guardarEstudiante());
+        jButton6.addActionListener(e -> cancelarOperacion());
+        jButton2.addActionListener(e -> consultarEstudiante());
+        jButton3.addActionListener(e -> eliminarEstudiante());
+        jButton4.addActionListener(e -> editarEstudiante());
+    }
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -79,15 +80,14 @@ public Estudiantes() {
         jButton5 = new javax.swing.JButton();
         jButton6 = new javax.swing.JButton();
         txtFechaNac = new javax.swing.JFormattedTextField();
-        jButton1 = new javax.swing.JButton();
         jPanel2 = new javax.swing.JPanel();
         jLabel17 = new javax.swing.JLabel();
-        jTextField12 = new javax.swing.JTextField();
         jButton2 = new javax.swing.JButton();
         jScrollPane2 = new javax.swing.JScrollPane();
         tblEstudiantes = new javax.swing.JTable();
         jButton3 = new javax.swing.JButton();
         jButton4 = new javax.swing.JButton();
+        cmbBuscarEstudiante = new javax.swing.JComboBox<>();
 
         setBackground(new java.awt.Color(244, 247, 249));
         setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -110,7 +110,7 @@ public Estudiantes() {
         jLabel3.setText("N° de documento:");
 
         jTextField1.setBackground(new java.awt.Color(255, 255, 255));
-        jTextField1.setForeground(new java.awt.Color(138, 149, 156));
+        jTextField1.setForeground(new java.awt.Color(51, 51, 51));
         jTextField1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(207, 216, 222)));
 
         jLabel4.setFont(new java.awt.Font("Segoe UI Emoji", 0, 12)); // NOI18N
@@ -118,7 +118,7 @@ public Estudiantes() {
         jLabel4.setText("Nombre completo:");
 
         jTextField2.setBackground(new java.awt.Color(255, 255, 255));
-        jTextField2.setForeground(new java.awt.Color(138, 149, 156));
+        jTextField2.setForeground(new java.awt.Color(51, 51, 51));
         jTextField2.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(207, 216, 222)));
 
         jLabel5.setFont(new java.awt.Font("Segoe UI Emoji", 0, 12)); // NOI18N
@@ -126,7 +126,7 @@ public Estudiantes() {
         jLabel5.setText("Apellido paterno:");
 
         jTextField3.setBackground(new java.awt.Color(255, 255, 255));
-        jTextField3.setForeground(new java.awt.Color(138, 149, 156));
+        jTextField3.setForeground(new java.awt.Color(51, 51, 51));
         jTextField3.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(207, 216, 222)));
 
         jLabel6.setFont(new java.awt.Font("Segoe UI Emoji", 0, 12)); // NOI18N
@@ -134,7 +134,7 @@ public Estudiantes() {
         jLabel6.setText("Apellido materno:");
 
         jTextField4.setBackground(new java.awt.Color(255, 255, 255));
-        jTextField4.setForeground(new java.awt.Color(138, 149, 156));
+        jTextField4.setForeground(new java.awt.Color(51, 51, 51));
         jTextField4.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(207, 216, 222)));
 
         jLabel7.setFont(new java.awt.Font("Segoe UI Emoji", 0, 12)); // NOI18N
@@ -143,7 +143,7 @@ public Estudiantes() {
 
         jComboBox1.setBackground(new java.awt.Color(255, 255, 255));
         jComboBox1.setFont(new java.awt.Font("Segoe UI Emoji", 0, 12)); // NOI18N
-        jComboBox1.setForeground(new java.awt.Color(138, 149, 156));
+        jComboBox1.setForeground(new java.awt.Color(51, 51, 51));
         jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Masculino", "Femenino" }));
 
         jLabel8.setFont(new java.awt.Font("Segoe UI Emoji", 0, 12)); // NOI18N
@@ -151,10 +151,10 @@ public Estudiantes() {
         jLabel8.setText("Dirección:");
 
         jTextField6.setBackground(new java.awt.Color(255, 255, 255));
-        jTextField6.setForeground(new java.awt.Color(138, 149, 156));
+        jTextField6.setForeground(new java.awt.Color(51, 51, 51));
         jTextField6.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(207, 216, 222)));
 
-        jLabel9.setFont(new java.awt.Font("Segoe UI Emoji", 0, 12)); // NOI18N
+        jLabel9.setFont(new java.awt.Font("Segoe UI Emoji", 0, 11)); // NOI18N
         jLabel9.setForeground(new java.awt.Color(50, 52, 62));
         jLabel9.setText("Información de los apoderados:");
 
@@ -163,7 +163,7 @@ public Estudiantes() {
         jLabel10.setText("N° de documento:");
 
         jTextField7.setBackground(new java.awt.Color(255, 255, 255));
-        jTextField7.setForeground(new java.awt.Color(138, 149, 156));
+        jTextField7.setForeground(new java.awt.Color(51, 51, 51));
         jTextField7.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(207, 216, 222)));
 
         jLabel11.setFont(new java.awt.Font("Segoe UI Emoji", 0, 12)); // NOI18N
@@ -171,7 +171,7 @@ public Estudiantes() {
         jLabel11.setText("Teléfono:");
 
         jTextField8.setBackground(new java.awt.Color(255, 255, 255));
-        jTextField8.setForeground(new java.awt.Color(138, 149, 156));
+        jTextField8.setForeground(new java.awt.Color(51, 51, 51));
         jTextField8.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(207, 216, 222)));
         jTextField8.setPreferredSize(new java.awt.Dimension(64, 29));
 
@@ -184,7 +184,7 @@ public Estudiantes() {
         jLabel13.setText("Nombre completo:");
 
         jTextField9.setBackground(new java.awt.Color(255, 255, 255));
-        jTextField9.setForeground(new java.awt.Color(138, 149, 156));
+        jTextField9.setForeground(new java.awt.Color(51, 51, 51));
         jTextField9.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(207, 216, 222)));
 
         jLabel14.setFont(new java.awt.Font("Segoe UI Emoji", 0, 12)); // NOI18N
@@ -192,8 +192,9 @@ public Estudiantes() {
         jLabel14.setText("Apellido paterno:");
 
         jTextField10.setBackground(new java.awt.Color(255, 255, 255));
-        jTextField10.setForeground(new java.awt.Color(138, 149, 156));
+        jTextField10.setForeground(new java.awt.Color(51, 51, 51));
         jTextField10.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(207, 216, 222)));
+        jTextField10.addActionListener(this::jTextField10ActionPerformed);
 
         jLabel15.setFont(new java.awt.Font("Segoe UI Emoji", 0, 12)); // NOI18N
         jLabel15.setForeground(new java.awt.Color(103, 115, 124));
@@ -205,12 +206,12 @@ public Estudiantes() {
 
         jComboBox2.setBackground(new java.awt.Color(255, 255, 255));
         jComboBox2.setFont(new java.awt.Font("Segoe UI Emoji", 0, 12)); // NOI18N
-        jComboBox2.setForeground(new java.awt.Color(138, 149, 156));
+        jComboBox2.setForeground(new java.awt.Color(51, 51, 51));
         jComboBox2.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Madre", "Padre", "Otro" }));
         jComboBox2.setPreferredSize(new java.awt.Dimension(72, 29));
 
         jTextField13.setBackground(new java.awt.Color(255, 255, 255));
-        jTextField13.setForeground(new java.awt.Color(138, 149, 156));
+        jTextField13.setForeground(new java.awt.Color(51, 51, 51));
         jTextField13.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(207, 216, 222)));
 
         jButton5.setBackground(new java.awt.Color(58, 139, 155));
@@ -226,7 +227,7 @@ public Estudiantes() {
 
         txtFechaNac.setBackground(new java.awt.Color(255, 255, 255));
         txtFechaNac.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(207, 216, 222)));
-        txtFechaNac.setForeground(new java.awt.Color(138, 149, 156));
+        txtFechaNac.setForeground(new java.awt.Color(51, 51, 51));
         try {
             txtFechaNac.setFormatterFactory(new javax.swing.text.DefaultFormatterFactory(new javax.swing.text.MaskFormatter("##/##/####")));
         } catch (java.text.ParseException ex) {
@@ -243,153 +244,125 @@ public Estudiantes() {
                 .addGap(14, 14, 14)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addGap(404, 404, 404)
-                                .addComponent(jLabel14)
-                                .addGap(101, 101, 101)
-                                .addComponent(jLabel15))
-                            .addComponent(jLabel9, javax.swing.GroupLayout.PREFERRED_SIZE, 194, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(jLabel3))
-                                .addGap(18, 18, 18)
-                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(jLabel4)
-                                    .addComponent(jTextField2, javax.swing.GroupLayout.PREFERRED_SIZE, 192, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                .addGap(18, 18, 18)
-                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(jTextField3, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(jLabel5))
-                                .addGap(18, 18, 18)
-                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(jTextField4, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(jLabel6))))
-                        .addGap(0, 18, Short.MAX_VALUE))
+                        .addComponent(jLabel3)
+                        .addGap(97, 97, 97)
+                        .addComponent(jLabel4)
+                        .addGap(109, 109, 109)
+                        .addComponent(jLabel5)
+                        .addGap(101, 101, 101)
+                        .addComponent(jLabel6))
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(jTextField8, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(jLabel11))
-                                .addGap(18, 18, 18)
-                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addGroup(jPanel1Layout.createSequentialGroup()
-                                        .addComponent(jComboBox2, javax.swing.GroupLayout.PREFERRED_SIZE, 192, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                        .addComponent(jButton6, javax.swing.GroupLayout.PREFERRED_SIZE, 84, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                        .addComponent(jButton5, javax.swing.GroupLayout.PREFERRED_SIZE, 104, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                    .addGroup(jPanel1Layout.createSequentialGroup()
-                                        .addComponent(jLabel16)
-                                        .addGap(0, 0, Short.MAX_VALUE))))
-                            .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                    .addGroup(jPanel1Layout.createSequentialGroup()
-                                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                            .addComponent(jLabel7)
-                                            .addComponent(txtFechaNac, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                        .addGap(18, 18, 18)
-                                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                            .addComponent(jLabel12)
-                                            .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, 192, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                                    .addGroup(jPanel1Layout.createSequentialGroup()
-                                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                            .addComponent(jTextField7, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                            .addComponent(jLabel10))
-                                        .addGap(18, 18, 18)
-                                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                            .addComponent(jLabel13)
-                                            .addComponent(jTextField9))))
-                                .addGap(18, 18, 18)
-                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                    .addComponent(jLabel8)
-                                    .addComponent(jTextField6, javax.swing.GroupLayout.DEFAULT_SIZE, 176, Short.MAX_VALUE)
-                                    .addComponent(jTextField10))
-                                .addGap(18, 18, 18)
-                                .addComponent(jTextField13, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                        .addContainerGap(12, Short.MAX_VALUE))))
+                        .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(jTextField2, javax.swing.GroupLayout.PREFERRED_SIZE, 192, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(jTextField3, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(jTextField4, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addComponent(jLabel7)
+                        .addGap(82, 82, 82)
+                        .addComponent(jLabel12)
+                        .addGap(182, 182, 182)
+                        .addComponent(jLabel8))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addComponent(txtFechaNac, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, 192, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(jTextField6, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jLabel9, javax.swing.GroupLayout.PREFERRED_SIZE, 194, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addComponent(jLabel10)
+                        .addGap(97, 97, 97)
+                        .addComponent(jLabel13)
+                        .addGap(109, 109, 109)
+                        .addComponent(jLabel14)
+                        .addGap(101, 101, 101)
+                        .addComponent(jLabel15))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addComponent(jTextField7, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(jTextField9, javax.swing.GroupLayout.PREFERRED_SIZE, 192, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(jTextField10, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(jTextField13, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addComponent(jLabel11)
+                        .addGap(144, 144, 144)
+                        .addComponent(jLabel16))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addComponent(jTextField8, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(jComboBox2, javax.swing.GroupLayout.PREFERRED_SIZE, 192, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(188, 188, 188)
+                        .addComponent(jButton6, javax.swing.GroupLayout.PREFERRED_SIZE, 84, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(12, 12, 12)
+                        .addComponent(jButton5, javax.swing.GroupLayout.PREFERRED_SIZE, 104, javax.swing.GroupLayout.PREFERRED_SIZE))))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGap(15, 15, 15)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(jLabel6)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jTextField4, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(jLabel5)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jTextField3, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(jLabel4)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jTextField2, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(jLabel3)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel3)
+                    .addComponent(jLabel4)
+                    .addComponent(jLabel5)
+                    .addComponent(jLabel6))
+                .addGap(6, 6, 6)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jTextField2, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jTextField3, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jTextField4, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(6, 6, 6)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jLabel7)
-                    .addComponent(jLabel8)
-                    .addComponent(jLabel12))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(jLabel12)
+                    .addComponent(jLabel8))
+                .addGap(6, 6, 6)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(txtFechaNac, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jTextField6)
-                    .addComponent(txtFechaNac, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jTextField6, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(12, 12, 12)
                 .addComponent(jLabel9)
-                .addGap(16, 16, 16)
+                .addGap(6, 6, 6)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                        .addComponent(jLabel13)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jLabel14)
-                            .addComponent(jLabel15)))
-                    .addComponent(jLabel10, javax.swing.GroupLayout.Alignment.TRAILING))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(jTextField9, javax.swing.GroupLayout.DEFAULT_SIZE, 29, Short.MAX_VALUE)
-                    .addComponent(jTextField7)
-                    .addComponent(jTextField10)
-                    .addComponent(jTextField13))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel10)
+                    .addComponent(jLabel13)
+                    .addComponent(jLabel14)
+                    .addComponent(jLabel15))
+                .addGap(6, 6, 6)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(jTextField7, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(jTextField9, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jTextField13, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jTextField10, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(6, 6, 6)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jLabel11)
                     .addComponent(jLabel16))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGap(6, 6, 6)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jTextField8, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                        .addComponent(jButton6, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addComponent(jButton5, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addComponent(jComboBox2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(13, Short.MAX_VALUE))
+                    .addComponent(jTextField8, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(2, 2, 2)
+                        .addComponent(jComboBox2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jButton6, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jButton5, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)))
         );
 
-        add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 80, 810, 300));
-
-        jButton1.setBackground(new java.awt.Color(58, 139, 155));
-        jButton1.setFont(new java.awt.Font("Segoe UI Emoji", 1, 12)); // NOI18N
-        jButton1.setForeground(new java.awt.Color(255, 255, 255));
-        jButton1.setText("Registrar estudiante");
-        add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(680, 20, 150, 40));
+        add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 80, 810, 270));
 
         jPanel2.setBackground(new java.awt.Color(255, 255, 255));
         jPanel2.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(224, 231, 235), 2));
 
         jLabel17.setFont(new java.awt.Font("Segoe UI Emoji", 0, 12)); // NOI18N
         jLabel17.setForeground(new java.awt.Color(103, 115, 124));
-        jLabel17.setText("Buscar por DNI:");
-
-        jTextField12.setBackground(new java.awt.Color(255, 255, 255));
-        jTextField12.setForeground(new java.awt.Color(138, 149, 156));
-        jTextField12.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(207, 216, 222)));
+        jLabel17.setText("Buscar estudiante:");
 
         jButton2.setBackground(new java.awt.Color(58, 139, 155));
         jButton2.setFont(new java.awt.Font("Segoe UI Emoji", 1, 12)); // NOI18N
@@ -423,6 +396,10 @@ public Estudiantes() {
         jButton4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Vistas/Imagenes/lapiz-editar.png"))); // NOI18N
         jButton4.setText("Editar");
 
+        cmbBuscarEstudiante.setBackground(new java.awt.Color(255, 255, 255));
+        cmbBuscarEstudiante.setFont(new java.awt.Font("Segoe UI Emoji", 0, 12)); // NOI18N
+        cmbBuscarEstudiante.setForeground(new java.awt.Color(51, 51, 51));
+
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
         jPanel2Layout.setHorizontalGroup(
@@ -433,8 +410,8 @@ public Estudiantes() {
                     .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 777, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(jPanel2Layout.createSequentialGroup()
                         .addComponent(jLabel17)
-                        .addGap(18, 18, 18)
-                        .addComponent(jTextField12, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(cmbBuscarEstudiante, javax.swing.GroupLayout.PREFERRED_SIZE, 221, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(18, 18, 18)
                         .addComponent(jButton2)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -448,332 +425,285 @@ public Estudiantes() {
             .addGroup(jPanel2Layout.createSequentialGroup()
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addGap(12, 12, 12)
+                        .addGap(9, 9, 9)
                         .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jTextField12, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jLabel17)))
+                            .addComponent(jLabel17)
+                            .addComponent(cmbBuscarEstudiante, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)))
                     .addGroup(jPanel2Layout.createSequentialGroup()
                         .addContainerGap()
                         .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(jButton4, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE))))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 128, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 154, Short.MAX_VALUE)
+                .addContainerGap())
         );
 
-        add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 390, 810, 190));
+        add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 360, 810, 220));
     }// </editor-fold>//GEN-END:initComponents
 
     private void txtFechaNacActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtFechaNacActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_txtFechaNacActionPerformed
 
-private void configurarTabla() {
-    String[] columnas = {
-        "N.º", "DNI", "Nombres", "Apellido P.",
-        "Apellido M.",  "Dirección", "Apoderado", "Teléfono", "Parentesco"
-    };
+    private void jTextField10ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField10ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jTextField10ActionPerformed
 
-    DefaultTableModel modelo = new DefaultTableModel(columnas, 0) {
-        @Override
-        public boolean isCellEditable(int fila, int columna) {
-            return false;
-        }
-    };
+    private void configurarTabla() {
+        String[] columnas = {
+            "N.º", "DNI", "Nombres", "Apellido P.",
+            "Apellido M.", "Dirección", "Apoderado", "Teléfono", "Parentesco"
+        };
 
-    tblEstudiantes.setModel(modelo);
-}
+        DefaultTableModel modelo = new DefaultTableModel(columnas, 0) {
+            @Override
+            public boolean isCellEditable(int fila, int columna) {
+                return false;
+            }
+        };
 
-private void actualizarTabla() {
-    DefaultTableModel modelo =
-            (DefaultTableModel) tblEstudiantes.getModel();
-
-    modelo.setRowCount(0);
-
-    Estudiante[] estudiantes = arregloEstudiantes.obtenerTodos();
-
-    for (int i = 0; i < estudiantes.length; i++) {
-        modelo.addRow(estudiantes[i].Registro(i + 1));
+        tblEstudiantes.setModel(modelo);
     }
-}
 
-private void registrarEstudiante() {
-    limpiarFormulario();
-    dniOriginal = null;
-    jTextField1.setEditable(true);
-    jTextField1.requestFocusInWindow();
-}
+    private void actualizarTabla() {
+        DefaultTableModel modelo
+                = (DefaultTableModel) tblEstudiantes.getModel();
 
-private void cancelarOperacion() {
-    limpiarFormulario();
-    dniOriginal = null;
-    jTextField1.setEditable(true);
-}
+        modelo.setRowCount(0);
 
-private void limpiarFormulario() {
-    jTextField1.setText("");
-    jTextField2.setText("");
-    jTextField3.setText("");
-    jTextField4.setText("");
-    txtFechaNac.setValue(null);
-    jComboBox1.setSelectedIndex(0);
-    jTextField6.setText("");
-    jTextField7.setText("");
-    jTextField8.setText("");
-    jTextField9.setText("");
-    jTextField10.setText("");
-    jTextField13.setText("");
-    jComboBox2.setSelectedIndex(0);
-}
+        Estudiante[] estudiantes = arregloEstudiantes.obtenerTodos();
 
-private void guardarEstudiante() {
-    String dni = jTextField1.getText().trim();
-    String nombre = jTextField2.getText().trim();
-    String apellidoP = jTextField3.getText().trim();
-    String apellidoM = jTextField4.getText().trim();
-    String fecha = txtFechaNac.getText().trim();
-    String dniApoderado = jTextField7.getText().trim();
-    String nombreApoderado = jTextField9.getText().trim();
-
-    if (dni.isEmpty() || nombre.isEmpty()
-            || apellidoP.isEmpty() || apellidoM.isEmpty()
-            || !fecha.matches("\\d{2}/\\d{2}/\\d{4}")
-            || dniApoderado.isEmpty()
-            || nombreApoderado.isEmpty()) {
+        for (int i = 0; i < estudiantes.length; i++) {
+            modelo.addRow(estudiantes[i].Registro(i + 1));
+        }
         
-        JOptionPane.showMessageDialog(
-                this,
-                "Complete los campos obligatorios y verifique "
-                + "la fecha de nacimiento.",
-                "Datos incompletos",
-                JOptionPane.WARNING_MESSAGE
-        );
-        return;
+        ComboUtil.cargar(cmbBuscarEstudiante, Catalogos.estudiantes(), "Seleccione un estudiante");
     }
 
-    Estudiante estudiante = new Estudiante();
-
-    estudiante.setDni(dni);
-    estudiante.setNombre(nombre);
-    estudiante.setApellidoP(apellidoP);
-    estudiante.setApellidoM(apellidoM);
-    estudiante.setFechaNacimiento(fecha);
-    estudiante.setSexo(jComboBox1.getSelectedItem().toString());
-    estudiante.setDireccion(jTextField6.getText().trim());
-
-    estudiante.setDniApoderado(dniApoderado);
-    estudiante.setTelefonoApoderado(jTextField8.getText().trim());
-    estudiante.setNombreApoderado(nombreApoderado);
-    estudiante.setApellidoPApoderado(jTextField10.getText().trim());
-    estudiante.setApellidoMApoderado(jTextField13.getText().trim());
-    estudiante.setParentesco(jComboBox2.getSelectedItem().toString());
-
-
-boolean estabaEditando = dniOriginal != null;
-boolean resultado;
-
-if (!estabaEditando) {
-    resultado = arregloEstudiantes.agregar(estudiante);
-} else {
-    resultado = arregloEstudiantes.actualizar(
-            dniOriginal, estudiante);
-}
-
-
-    if (!resultado) {
-        JOptionPane.showMessageDialog(
-                this,
-                "No se pudo guardar. Verifique que el DNI "
-                + "no esté duplicado y que el estudiante exista.",
-                "Operación no realizada",
-                JOptionPane.WARNING_MESSAGE
-        );
-        return;
-    }
-    AlmacenarEstudiantes.Guardar(arregloEstudiantes);
-    actualizarTabla();
-    limpiarFormulario();
-    dniOriginal = null;
-    jTextField1.setEditable(true);
-
-    
-if (estabaEditando) {
-    JOptionPane.showMessageDialog(
-            this,
-            "Estudiante actualizado",
-            "Operación exitosa",
-            JOptionPane.INFORMATION_MESSAGE
-    );
-} else {
-    JOptionPane.showMessageDialog(
-            this,
-            "Estudiante registrado",
-            "Operación exitosa",
-            JOptionPane.INFORMATION_MESSAGE
-    );
-}
-
-}
-
-private void consultarEstudiante() {
-    String dni = jTextField12.getText().trim();
-
-    if (dni.isEmpty()) {
-        JOptionPane.showMessageDialog(
-                this,
-                "Ingrese el DNI que desea consultar."
-        );
-        return;
+    private void cancelarOperacion() {
+        limpiarFormulario();
+        dniOriginal = null;
+        jTextField1.setEditable(true);
     }
 
-    Estudiante estudiante = arregloEstudiantes.buscarPorDni(dni);
-
-    if (estudiante == null) {
-        JOptionPane.showMessageDialog(
-                this,
-                "No se encontró un estudiante con ese DNI."
-        );
-        return;
+    private void limpiarFormulario() {
+        jTextField1.setText("");
+        jTextField2.setText("");
+        jTextField3.setText("");
+        jTextField4.setText("");
+        txtFechaNac.setValue(null);
+        jComboBox1.setSelectedIndex(0);
+        jTextField6.setText("");
+        jTextField7.setText("");
+        jTextField8.setText("");
+        jTextField9.setText("");
+        jTextField10.setText("");
+        jTextField13.setText("");
+        jComboBox2.setSelectedIndex(0);
+        cmbBuscarEstudiante.setSelectedIndex(0);
     }
 
-    cargarFormulario(estudiante);
+    private void guardarEstudiante() {
+        String dni = jTextField1.getText().trim();
+        String nombre = jTextField2.getText().trim();
+        String apellidoP = jTextField3.getText().trim();
+        String apellidoM = jTextField4.getText().trim();
+        String fecha = txtFechaNac.getText().trim();
+        String dniApoderado = jTextField7.getText().trim();
+        String nombreApoderado = jTextField9.getText().trim();
 
-    for (int i = 0; i < tblEstudiantes.getRowCount(); i++) {
-        if (dni.equals(
-                tblEstudiantes.getValueAt(i, 1).toString())) {
+        if (dni.isEmpty() || nombre.isEmpty()
+                || apellidoP.isEmpty() || apellidoM.isEmpty()
+                || !fecha.matches("\\d{2}/\\d{2}/\\d{4}")
+                || dniApoderado.isEmpty()
+                || nombreApoderado.isEmpty()) {
 
-            tblEstudiantes.setRowSelectionInterval(i, i);
-            tblEstudiantes.scrollRectToVisible(
-                    tblEstudiantes.getCellRect(i, 0, true));
-            break;
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Complete los campos obligatorios y verifique "
+                    + "la fecha de nacimiento.",
+                    "Datos incompletos",
+                    JOptionPane.WARNING_MESSAGE
+            );
+            return;
         }
-    }
-}
 
-private void cargarFormulario(Estudiante estudiante) {
-    jTextField1.setText(estudiante.getDni());
-    jTextField2.setText(estudiante.getNombre());
-    jTextField3.setText(estudiante.getApellidoP());
-    jTextField4.setText(estudiante.getApellidoM());
-    txtFechaNac.setText(estudiante.getFechaNacimiento());
-    jComboBox1.setSelectedItem(estudiante.getSexo());
-    jTextField6.setText(estudiante.getDireccion());
+        Estudiante estudiante = new Estudiante();
 
-    jTextField7.setText(estudiante.getDniApoderado());
-    jTextField8.setText(estudiante.getTelefonoApoderado());
-    jTextField9.setText(estudiante.getNombreApoderado());
-    jTextField10.setText(estudiante.getApellidoPApoderado());
-    jTextField13.setText(estudiante.getApellidoMApoderado());
-    jComboBox2.setSelectedItem(estudiante.getParentesco());
-}
+        estudiante.setDni(dni);
+        estudiante.setNombre(nombre);
+        estudiante.setApellidoP(apellidoP);
+        estudiante.setApellidoM(apellidoM);
+        estudiante.setFechaNacimiento(fecha);
+        estudiante.setSexo(jComboBox1.getSelectedItem().toString());
+        estudiante.setDireccion(jTextField6.getText().trim());
 
+        estudiante.setDniApoderado(dniApoderado);
+        estudiante.setTelefonoApoderado(jTextField8.getText().trim());
+        estudiante.setNombreApoderado(nombreApoderado);
+        estudiante.setApellidoPApoderado(jTextField10.getText().trim());
+        estudiante.setApellidoMApoderado(jTextField13.getText().trim());
+        estudiante.setParentesco(jComboBox2.getSelectedItem().toString());
 
-private String obtenerDniObjetivo() {
-    int fila = tblEstudiantes.getSelectedRow();
+        boolean estabaEditando = dniOriginal != null;
+        boolean resultado;
 
-    if (fila >= 0) {
-        int filaModelo = tblEstudiantes.convertRowIndexToModel(fila);
-        return tblEstudiantes.getModel()
-                .getValueAt(filaModelo, 1).toString();
-    }
+        if (!estabaEditando) {
+            resultado = arregloEstudiantes.agregar(estudiante);
+        } else {
+            resultado = arregloEstudiantes.actualizar(
+                    dniOriginal, estudiante);
+        }
 
-    String dni = jTextField12.getText().trim();
-
-    if (!dni.isEmpty()) {
-        return dni;
-    }
-
-    return null;
-}
-
-
-
-private void editarEstudiante() {
-    int fila = tblEstudiantes.getSelectedRow();
-
-    if (fila == -1) {
-        JOptionPane.showMessageDialog(
-                this,
-                "Seleccione un estudiante de la tabla."
-        );
-        return;
-    }
-
-    int filaModelo = tblEstudiantes.convertRowIndexToModel(fila);
-    String dni = tblEstudiantes.getModel()
-            .getValueAt(filaModelo, 1).toString();
-
-    Estudiante estudiante = arregloEstudiantes.buscarPorDni(dni);
-
-    if (estudiante == null) {
-        JOptionPane.showMessageDialog(
-                this,
-                "No se encontró el estudiante seleccionado."
-        );
-        return;
-    }
-
-    cargarFormulario(estudiante);
-    dniOriginal = estudiante.getDni();
-    jTextField1.setEditable(false);
-}
-
-
-private void eliminarEstudiante() {
-    String dni = obtenerDniObjetivo();
-
-    if (dni == null) {
-        JOptionPane.showMessageDialog(
-                this,
-                "Seleccione un estudiante o escriba su DNI."
-        );
-        return;
-    }
-
-    Estudiante estudiante = arregloEstudiantes.buscarPorDni(dni);
-
-    if (estudiante == null) {
-        JOptionPane.showMessageDialog(
-                this,
-                "No se encontró el estudiante."
-        );
-        return;
-    }
-
-    int confirmacion = JOptionPane.showConfirmDialog(
-            this,
-            "¿Está seguro de eliminar al estudiante "
-            + estudiante.getNombre() + " "
-            + estudiante.getApellidoP() + "?",
-            "Confirmar eliminación",
-            JOptionPane.YES_NO_OPTION,
-            JOptionPane.QUESTION_MESSAGE
-    );
-
-    if (confirmacion != JOptionPane.YES_OPTION) {
-        return;
-    }
-
-    if (arregloEstudiantes.eliminar(dni)) {
+        if (!resultado) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    "No se pudo guardar. Verifique que el DNI "
+                    + "no esté duplicado y que el estudiante exista.",
+                    "Operación no realizada",
+                    JOptionPane.WARNING_MESSAGE
+            );
+            return;
+        }
         AlmacenarEstudiantes.Guardar(arregloEstudiantes);
         actualizarTabla();
         limpiarFormulario();
         dniOriginal = null;
         jTextField1.setEditable(true);
-        jTextField12.setText("");
 
-        JOptionPane.showMessageDialog(
-                this,
-                "Estudiante eliminado correctamente."
-        );
+        if (estabaEditando) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Estudiante actualizado",
+                    "Operación exitosa",
+                    JOptionPane.INFORMATION_MESSAGE
+            );
+        } else {
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Estudiante registrado",
+                    "Operación exitosa",
+                    JOptionPane.INFORMATION_MESSAGE
+            );
+        }
+
     }
-}
+
+    private void consultarEstudiante() {
+        String dni = ComboUtil.valor(cmbBuscarEstudiante);
+
+        if (dni.isEmpty()) {
+            JOptionPane.showMessageDialog(this,
+                    "Seleccione al estudiante que desea consultar.");
+            cmbBuscarEstudiante.requestFocusInWindow();
+            return;
+        }
+
+        Estudiante estu = arregloEstudiantes.buscarPorDni(dni);
+
+        if (estu == null) {
+            JOptionPane.showMessageDialog(this,
+                    "No se encontró un estudiante con ese número de DNI.");
+            return;
+        }
+
+        cargarFormulario(estu);
+
+        JOptionPane.showMessageDialog(this,
+                "Estudiante encontrado correctamente.");
+    }
+
+    private void cargarFormulario(Estudiante estudiante) {
+        jTextField1.setText(estudiante.getDni());
+        jTextField2.setText(estudiante.getNombre());
+        jTextField3.setText(estudiante.getApellidoP());
+        jTextField4.setText(estudiante.getApellidoM());
+        txtFechaNac.setText(estudiante.getFechaNacimiento());
+        jComboBox1.setSelectedItem(estudiante.getSexo());
+        jTextField6.setText(estudiante.getDireccion());
+
+        jTextField7.setText(estudiante.getDniApoderado());
+        jTextField8.setText(estudiante.getTelefonoApoderado());
+        jTextField9.setText(estudiante.getNombreApoderado());
+        jTextField10.setText(estudiante.getApellidoPApoderado());
+        jTextField13.setText(estudiante.getApellidoMApoderado());
+        jComboBox2.setSelectedItem(estudiante.getParentesco());
+    }
+
+    private void editarEstudiante() {
+        int fila = tblEstudiantes.getSelectedRow();
+
+        if (fila == -1) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Seleccione un estudiante de la tabla."
+            );
+            return;
+        }
+
+        int filaModelo = tblEstudiantes.convertRowIndexToModel(fila);
+        String dni = tblEstudiantes.getModel()
+                .getValueAt(filaModelo, 1).toString();
+
+        Estudiante estudiante = arregloEstudiantes.buscarPorDni(dni);
+
+        if (estudiante == null) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    "No se encontró el estudiante seleccionado."
+            );
+            return;
+        }
+
+        cargarFormulario(estudiante);
+        dniOriginal = estudiante.getDni();
+        jTextField1.setEditable(false);
+    }
+
+    private void eliminarEstudiante() {
+        int fila = tblEstudiantes.getSelectedRow();
+
+        if (fila == -1) {
+            JOptionPane.showMessageDialog(this,
+                    "Seleccione un estudiante de la tabla para eliminar.");
+            return;
+        }
+        
+        String dni = tblEstudiantes.getValueAt(fila, 1).toString();
+
+        int respuesta = JOptionPane.showConfirmDialog(
+                this,
+                "¿Está seguro de eliminar el estudiante " + dni + "?",
+                "Confirmar eliminación",
+                JOptionPane.YES_NO_OPTION
+        );
+
+        if (respuesta != JOptionPane.YES_OPTION) {
+            return;
+        }
+
+        if (arregloEstudiantes.eliminar(dni)) {
+            AlmacenarEstudiantes.Guardar(arregloEstudiantes);
+            actualizarTabla();
+
+            if (dni.equals(dniOriginal)) {
+                limpiarFormulario();
+                dniOriginal = null;
+            }
+
+            JOptionPane.showMessageDialog(this,
+                    "Estudiante eliminado correctamente.");
+        } else {
+            JOptionPane.showMessageDialog(this,
+                    "No se pudo eliminar al estudiante.");
+        }
+    }
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton jButton1;
+    private javax.swing.JComboBox<String> cmbBuscarEstudiante;
     private javax.swing.JButton jButton2;
     private javax.swing.JButton jButton3;
     private javax.swing.JButton jButton4;
@@ -803,7 +733,6 @@ private void eliminarEstudiante() {
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JTextField jTextField1;
     private javax.swing.JTextField jTextField10;
-    private javax.swing.JTextField jTextField12;
     private javax.swing.JTextField jTextField13;
     private javax.swing.JTextField jTextField2;
     private javax.swing.JTextField jTextField3;

@@ -2,6 +2,8 @@ package Horario;
 
 import Docente.AlmacenarDocentes;
 import Vistas.Paneles.Horarios;
+import Vistas.Utilidades.Catalogos;
+import Vistas.Utilidades.ComboUtil;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
@@ -15,60 +17,46 @@ public class ControladorHorarios implements ActionListener {
     public ControladorHorarios(Horarios vista) {
         this.vista = vista;
         lista = AlmacenarHorarios.Recuperar();
+
+        // Da código a los horarios antiguos que no lo tenían
+        lista.AsignarCodigosFaltantes();
+        AlmacenarHorarios.Guardar(lista);
         sincronizarArreglo();
 
-        vista.btnRegistrar.addActionListener(this);
         vista.btnGuardar.addActionListener(this);
         vista.btnConsultar.addActionListener(this);
         vista.btnEliminar.addActionListener(this);
         vista.btnCancelar.addActionListener(this);
         vista.btnEditar.addActionListener(this);
+
         ProcesosparaHorarios.LimpiarEntradas(vista);
         lista.MostrarLista(vista.tblHorario, lista);
+        cargarBuscador();
     }
 
     @Override
     public void actionPerformed(ActionEvent e) {
 
-        if (e.getSource() == vista.btnRegistrar) {
-            try {
-                Horario hor = ProcesosparaHorarios.LeerHorario(vista);
-                if (!validar(hor, null)) {
-                    return;
-                }
-                lista.InsertarAlFinal(new Nodo(hor));
-                sincronizarArreglo();
-                AlmacenarHorarios.Guardar(lista);
-                Mensaje.Mostrar("Horario registrado");
-                terminarOperacion();
-            } catch (IllegalArgumentException ex) {
-                Mensaje.Mostrar(ex.getMessage());
-            }
-        }
-
         if (e.getSource() == vista.btnConsultar) {
-            String dniBuscado = vista.txtDNI.getText().trim();
+            String codigoBuscado = ComboUtil.valor(vista.cboBuscarHorario);
 
-            if (dniBuscado.isEmpty()) {
+            if (codigoBuscado.isEmpty()) {
                 encontrado = null;
                 lista.MostrarLista(vista.tblHorario, lista);
                 return;
             }
 
-            Horario[] resultado = arreglo.buscarPorDni(dniBuscado);
+            Nodo nodo = lista.BuscarPorCodigo(codigoBuscado);
 
-            if (resultado.length == 0) {
+            if (nodo == null) {
                 encontrado = null;
-                Mensaje.Mostrar("El DNI " + dniBuscado + " no tiene horarios registrados");
-            } else {
-                lista.MostrarHorarios(vista.tblHorario, resultado);
-                if (resultado.length == 1) {
-                    encontrado = nodoDe(resultado[0]);
-                    ProcesosparaHorarios.MostrarHorario(vista, resultado[0]);
-                } else {
-                    encontrado = null;  
-                }
+                Mensaje.Mostrar("No se encontró un horario con el código " + codigoBuscado);
+                return;
             }
+
+            encontrado = nodo;
+            lista.MostrarHorarios(vista.tblHorario, new Horario[]{nodo.hor});
+            ProcesosparaHorarios.MostrarHorario(vista, nodo.hor);
         }
 
         if (e.getSource() == vista.btnEditar) {
@@ -88,7 +76,8 @@ public class ControladorHorarios implements ActionListener {
             }
             if (aEliminar != null) {
                 int resp = Mensaje.Preguntar("Confirmar!!",
-                        "Desea eliminar el horario del " + aEliminar.hor.getDia()
+                        "Desea eliminar el horario " + aEliminar.hor.getCodigo()
+                        + " del " + aEliminar.hor.getDia()
                         + " " + aEliminar.hor.getHoraInicio() + "-" + aEliminar.hor.getHoraFin()
                         + " (salón " + aEliminar.hor.getCodigoSalon() + ")?");
                 if (resp == 0) {
@@ -111,9 +100,11 @@ public class ControladorHorarios implements ActionListener {
                 }
 
                 if (encontrado == null) {
+                    hor.setCodigo(lista.GenerarCodigo());
                     lista.InsertarAlFinal(new Nodo(hor));
-                    Mensaje.Mostrar("Horario registrado");
+                    Mensaje.Mostrar("Horario registrado. Código: " + hor.getCodigo());
                 } else {
+                    hor.setCodigo(encontrado.hor.getCodigo());   // conserva el código al editar
                     encontrado.hor = hor;
                     Mensaje.Mostrar("Horario actualizado");
                 }
@@ -129,6 +120,8 @@ public class ControladorHorarios implements ActionListener {
         if (e.getSource() == vista.btnCancelar) {
             encontrado = null;
             ProcesosparaHorarios.LimpiarEntradas(vista);
+            vista.cboBuscarHorario.setSelectedIndex(0);
+            lista.MostrarLista(vista.tblHorario, lista);
             vista.tblHorario.clearSelection();
         }
     }
@@ -149,8 +142,14 @@ public class ControladorHorarios implements ActionListener {
     private void terminarOperacion() {
         lista.MostrarLista(vista.tblHorario, lista);
         ProcesosparaHorarios.LimpiarEntradas(vista);
-        vista.txtDNI.setText("");
+        cargarBuscador();
+        vista.cboBuscarHorario.setSelectedIndex(0);
         encontrado = null;
+    }
+
+    // Llena el combo de búsqueda con los horarios actuales
+    private void cargarBuscador() {
+        ComboUtil.cargar(vista.cboBuscarHorario, Catalogos.horarios(), "Todos los horarios");
     }
 
     private Nodo nodoSeleccionado() {
@@ -158,19 +157,9 @@ public class ControladorHorarios implements ActionListener {
         if (fila == -1) {
             return null;
         }
-        String anio = vista.tblHorario.getValueAt(fila, 1).toString();
-        String salon = vista.tblHorario.getValueAt(fila, 3).toString();
-        String dia = vista.tblHorario.getValueAt(fila, 6).toString();
-        String inicio = vista.tblHorario.getValueAt(fila, 7).toString();
-        return lista.BuscarHorario(anio, salon, dia, inicio);
-    }
-
-    private Nodo nodoDe(Horario h) {
-        Nodo aux = lista.ini;
-        while (aux != null && aux.hor != h) {
-            aux = aux.sig;
-        }
-        return aux;
+        // La columna 1 de la tabla es el código del horario
+        String codigo = vista.tblHorario.getValueAt(fila, 1).toString();
+        return lista.BuscarPorCodigo(codigo);
     }
 
     private void sincronizarArreglo() {

@@ -1,10 +1,10 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
- */
 package Vistas.Paneles;
 
 import Vistas.Utilidades.EstiloTabla;
+import Estudiantes.AlmacenarEstudiantes;
+import Modelo.AlmacenarMatriculas;
+import Modelo.ProcesoMatriculas;
+import Vistas.Utilidades.ComboUtil;
 
 /**
  *
@@ -15,9 +15,14 @@ public class Dashboard extends javax.swing.JPanel {
     /**
      * Creates new form Dashboard
      */
+    private static final String ANIO_LECTIVO = "2026";
+
     public Dashboard() {
         initComponents();
         EstiloTabla.aplicar(tblMatriculas);
+
+        // Carga la tabla ahora y cada vez que se vuelve a mostrar el Dashboard
+        ComboUtil.alMostrar(this, this::cargarMatriculados);
     }
 
     /**
@@ -221,7 +226,7 @@ public class Dashboard extends javax.swing.JPanel {
 
         jLabel11.setFont(new java.awt.Font("Segoe UI Emoji", 0, 15)); // NOI18N
         jLabel11.setForeground(new java.awt.Color(103, 115, 124));
-        jLabel11.setText("Lista de alumno matriculados:");
+        jLabel11.setText("Lista de alumno matriculados en el período lectivo 2026:");
 
         javax.swing.GroupLayout jPanel8Layout = new javax.swing.GroupLayout(jPanel8);
         jPanel8.setLayout(jPanel8Layout);
@@ -231,20 +236,20 @@ public class Dashboard extends javax.swing.JPanel {
                 .addGap(14, 14, 14)
                 .addGroup(jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 777, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel11, javax.swing.GroupLayout.PREFERRED_SIZE, 277, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jLabel11, javax.swing.GroupLayout.PREFERRED_SIZE, 414, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(15, Short.MAX_VALUE))
         );
         jPanel8Layout.setVerticalGroup(
             jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel8Layout.createSequentialGroup()
-                .addContainerGap(15, Short.MAX_VALUE)
+            .addGroup(jPanel8Layout.createSequentialGroup()
+                .addGap(12, 12, 12)
                 .addComponent(jLabel11)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 224, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(14, 14, 14))
+                .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 225, Short.MAX_VALUE)
+                .addContainerGap())
         );
 
-        add(jPanel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 306, -1, 280));
+        add(jPanel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 306, -1, 270));
 
         lblBienvenido.setFont(new java.awt.Font("Segoe UI Emoji", 0, 14)); // NOI18N
         lblBienvenido.setForeground(new java.awt.Color(50, 52, 62));
@@ -278,6 +283,16 @@ public class Dashboard extends javax.swing.JPanel {
         btnVerHorarios.addActionListener(this::btnVerHorariosActionPerformed);
         add(btnVerHorarios, new org.netbeans.lib.awtextra.AbsoluteConstraints(570, 210, 260, 80));
     }// </editor-fold>//GEN-END:initComponents
+
+    private void cargarMatriculados() {
+        ProcesoMatriculas.mostrarReporte(
+                tblMatriculas,
+                AlmacenarMatriculas.Recuperar(),
+                AlmacenarEstudiantes.Recuperar(),
+                ANIO_LECTIVO, // solo el año 2026
+                "Todos", // todos los grados
+                "");            // todos los salones
+    }
 
     private void btnRegistrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRegistrarActionPerformed
         Vistas.VentanaPrincipal ventana = (Vistas.VentanaPrincipal) javax.swing.SwingUtilities.getWindowAncestor(this);

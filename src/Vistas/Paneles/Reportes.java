@@ -3,6 +3,8 @@ package Vistas.Paneles;
 import Vistas.Utilidades.EstiloTabla;
 import Controlador.ControladorReportes;
 import Vistas.Utilidades.EstiloTabla;
+import Vistas.Utilidades.Catalogos;
+import Vistas.Utilidades.ComboUtil;
 
 /**
  *
@@ -17,6 +19,8 @@ public class Reportes extends javax.swing.JPanel {
     public Reportes() {
         initComponents();
         EstiloTabla.aplicar(tblReportes);
+        ComboUtil.alMostrar(this, () ->
+        ComboUtil.cargar(cboSalon, Catalogos.salones(), "Todos los salones"));
         controlador = new ControladorReportes(this);
     }
 
@@ -34,11 +38,11 @@ public class Reportes extends javax.swing.JPanel {
         jPanel1 = new javax.swing.JPanel();
         jLabel4 = new javax.swing.JLabel();
         jLabel6 = new javax.swing.JLabel();
-        txtCodigoSalon = new javax.swing.JTextField();
         cbGrado = new javax.swing.JComboBox<>();
         jLabel3 = new javax.swing.JLabel();
         cbAñoLectivo = new javax.swing.JComboBox<>();
         btnConsulta = new javax.swing.JButton();
+        cboSalon = new javax.swing.JComboBox<>();
         jPanel2 = new javax.swing.JPanel();
         jScrollPane2 = new javax.swing.JScrollPane();
         tblReportes = new javax.swing.JTable();
@@ -60,29 +64,34 @@ public class Reportes extends javax.swing.JPanel {
 
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
         jPanel1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(224, 231, 235), 2));
+        jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jLabel4.setFont(new java.awt.Font("Segoe UI Emoji", 0, 12)); // NOI18N
         jLabel4.setForeground(new java.awt.Color(103, 115, 124));
         jLabel4.setText("Grado:");
+        jPanel1.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 20, -1, -1));
 
         jLabel6.setFont(new java.awt.Font("Segoe UI Emoji", 0, 12)); // NOI18N
         jLabel6.setForeground(new java.awt.Color(103, 115, 124));
         jLabel6.setText("Código del salón:");
+        jPanel1.add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(420, 20, -1, -1));
 
-        txtCodigoSalon.setForeground(new java.awt.Color(138, 149, 156));
-        txtCodigoSalon.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(207, 216, 222)));
-
+        cbGrado.setBackground(new java.awt.Color(255, 255, 255));
         cbGrado.setFont(new java.awt.Font("Segoe UI Emoji", 0, 12)); // NOI18N
-        cbGrado.setForeground(new java.awt.Color(138, 149, 156));
+        cbGrado.setForeground(new java.awt.Color(51, 51, 51));
         cbGrado.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Primero", "Segundo", "Tercero", "Cuarto", "Quinto", "Sexto" }));
+        jPanel1.add(cbGrado, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 40, 192, 29));
 
         jLabel3.setFont(new java.awt.Font("Segoe UI Emoji", 0, 12)); // NOI18N
         jLabel3.setForeground(new java.awt.Color(103, 115, 124));
         jLabel3.setText("Año lectivo:");
+        jPanel1.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(16, 20, -1, -1));
 
+        cbAñoLectivo.setBackground(new java.awt.Color(255, 255, 255));
         cbAñoLectivo.setFont(new java.awt.Font("Segoe UI Emoji", 0, 12)); // NOI18N
-        cbAñoLectivo.setForeground(new java.awt.Color(138, 149, 156));
+        cbAñoLectivo.setForeground(new java.awt.Color(51, 51, 51));
         cbAñoLectivo.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "2026", "2025" }));
+        jPanel1.add(cbAñoLectivo, new org.netbeans.lib.awtextra.AbsoluteConstraints(16, 40, 176, 29));
 
         btnConsulta.setBackground(new java.awt.Color(58, 139, 155));
         btnConsulta.setFont(new java.awt.Font("Segoe UI Emoji", 1, 12)); // NOI18N
@@ -90,49 +99,12 @@ public class Reportes extends javax.swing.JPanel {
         btnConsulta.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Vistas/Imagenes/lupa-consultar.png"))); // NOI18N
         btnConsulta.setText("Consultar");
         btnConsulta.addActionListener(this::btnConsultaActionPerformed);
+        jPanel1.add(btnConsulta, new org.netbeans.lib.awtextra.AbsoluteConstraints(623, 34, -1, 35));
 
-        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
-        jPanel1.setLayout(jPanel1Layout);
-        jPanel1Layout.setHorizontalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(14, 14, 14)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel3)
-                    .addComponent(cbAñoLectivo, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(18, 18, 18)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel4)
-                    .addComponent(cbGrado, javax.swing.GroupLayout.PREFERRED_SIZE, 192, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(18, 18, 18)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(txtCodigoSalon, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(27, 27, 27)
-                        .addComponent(btnConsulta))
-                    .addComponent(jLabel6))
-                .addGap(0, 74, Short.MAX_VALUE))
-        );
-        jPanel1Layout.setVerticalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(18, 18, 18)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(jLabel3)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(cbAñoLectivo, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(jLabel6)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(txtCodigoSalon, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addComponent(cbGrado, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(jLabel4)
-                        .addGap(35, 35, 35))
-                    .addComponent(btnConsulta, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(9, Short.MAX_VALUE))
-        );
+        cboSalon.setBackground(new java.awt.Color(255, 255, 255));
+        cboSalon.setFont(new java.awt.Font("Segoe UI Emoji", 0, 12)); // NOI18N
+        cboSalon.setForeground(new java.awt.Color(51, 51, 51));
+        jPanel1.add(cboSalon, new org.netbeans.lib.awtextra.AbsoluteConstraints(420, 40, 185, 30));
 
         add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 80, 810, 80));
 
@@ -153,10 +125,12 @@ public class Reportes extends javax.swing.JPanel {
         tblReportes.setGridColor(new java.awt.Color(238, 243, 245));
         jScrollPane2.setViewportView(tblReportes);
 
+        btnExportarExcel.setBackground(new java.awt.Color(255, 255, 255));
         btnExportarExcel.setFont(new java.awt.Font("Segoe UI Emoji", 0, 12)); // NOI18N
         btnExportarExcel.setForeground(new java.awt.Color(50, 52, 62));
         btnExportarExcel.setText("Exportar a Excel");
 
+        btnExportarPDF.setBackground(new java.awt.Color(255, 255, 255));
         btnExportarPDF.setFont(new java.awt.Font("Segoe UI Emoji", 0, 12)); // NOI18N
         btnExportarPDF.setForeground(new java.awt.Color(50, 52, 62));
         btnExportarPDF.setText("Exportar a PDF");
@@ -201,6 +175,7 @@ public class Reportes extends javax.swing.JPanel {
     private javax.swing.JButton btnExportarPDF;
     public javax.swing.JComboBox<String> cbAñoLectivo;
     public javax.swing.JComboBox<String> cbGrado;
+    public javax.swing.JComboBox<String> cboSalon;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
@@ -210,6 +185,5 @@ public class Reportes extends javax.swing.JPanel {
     private javax.swing.JPanel jPanel2;
     private javax.swing.JScrollPane jScrollPane2;
     public javax.swing.JTable tblReportes;
-    public javax.swing.JTextField txtCodigoSalon;
     // End of variables declaration//GEN-END:variables
 }

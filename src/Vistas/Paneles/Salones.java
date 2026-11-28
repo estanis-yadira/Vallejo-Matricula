@@ -6,32 +6,40 @@ import Salon.ArregloSalones;
 import Salon.AlmacenarSalones;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
+import Vistas.Utilidades.Catalogos;
+import Vistas.Utilidades.ComboUtil;
+
 /**
  *
  * @author yadie
  */
 public class Salones extends javax.swing.JPanel {
-private ArregloSalones arregloSalones;
-private String codigoOriginal = null;
+
+    private ArregloSalones arregloSalones;
+    private String codigoOriginal = null;
+
     /**
      * Creates new form Dashboard
      */
-public Salones() {
-    initComponents();
+    public Salones() {
+        initComponents();
 
-    arregloSalones = AlmacenarSalones.Recuperar();
+        arregloSalones = AlmacenarSalones.Recuperar();
 
-    configurarTabla();
-    EstiloTabla.aplicar(tblEstudiantes);
-    actualizarTabla();
+        configurarTabla();
+        EstiloTabla.aplicar(tblSalones);
+        actualizarTabla();
 
-    jButton1.addActionListener(e -> registrarSalon());
-    jButton5.addActionListener(e -> guardarSalon());
-    jButton6.addActionListener(e -> cancelarOperacion());
-    jButton2.addActionListener(e -> consultarSalon());
-    jButton3.addActionListener(e -> eliminarSalon());
-    jButton4.addActionListener(e -> editarSalon());
-}
+        // Combo de docentes: se llena ahora y cada vez que se muestra el panel
+        ComboUtil.alMostrar(this, ()
+                -> ComboUtil.cargar(cmbBuscarSalon, Catalogos.salones(), "Seleccione un salon"));
+
+        jButton5.addActionListener(e -> guardarSalon());
+        jButton6.addActionListener(e -> cancelarOperacion());
+        jButton2.addActionListener(e -> consultarSalon());
+        jButton3.addActionListener(e -> eliminarSalon());
+        jButton4.addActionListener(e -> editarSalon());
+    }
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -57,15 +65,14 @@ public Salones() {
         jComboBox1 = new javax.swing.JComboBox<>();
         jComboBox2 = new javax.swing.JComboBox<>();
         jSpinner1 = new javax.swing.JSpinner();
-        jButton1 = new javax.swing.JButton();
         jPanel2 = new javax.swing.JPanel();
         jLabel17 = new javax.swing.JLabel();
-        jTextField12 = new javax.swing.JTextField();
         jButton2 = new javax.swing.JButton();
         jScrollPane2 = new javax.swing.JScrollPane();
-        tblEstudiantes = new javax.swing.JTable();
+        tblSalones = new javax.swing.JTable();
         jButton3 = new javax.swing.JButton();
         jButton4 = new javax.swing.JButton();
+        cmbBuscarSalon = new javax.swing.JComboBox<>();
 
         setBackground(new java.awt.Color(244, 247, 249));
         setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -92,7 +99,7 @@ public Salones() {
         jLabel4.setText("Sección:");
 
         jTextField2.setBackground(new java.awt.Color(255, 255, 255));
-        jTextField2.setForeground(new java.awt.Color(138, 149, 156));
+        jTextField2.setForeground(new java.awt.Color(51, 51, 51));
         jTextField2.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(207, 216, 222)));
 
         jLabel5.setFont(new java.awt.Font("Segoe UI Emoji", 0, 12)); // NOI18N
@@ -104,7 +111,7 @@ public Salones() {
         jLabel6.setText("Aula / piso:");
 
         jTextField4.setBackground(new java.awt.Color(255, 255, 255));
-        jTextField4.setForeground(new java.awt.Color(138, 149, 156));
+        jTextField4.setForeground(new java.awt.Color(51, 51, 51));
         jTextField4.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(207, 216, 222)));
 
         jLabel7.setFont(new java.awt.Font("Segoe UI Emoji", 0, 12)); // NOI18N
@@ -124,12 +131,12 @@ public Salones() {
 
         jComboBox1.setBackground(new java.awt.Color(255, 255, 255));
         jComboBox1.setFont(new java.awt.Font("Segoe UI Emoji", 0, 12)); // NOI18N
-        jComboBox1.setForeground(new java.awt.Color(138, 149, 156));
+        jComboBox1.setForeground(new java.awt.Color(51, 51, 51));
         jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Primero", "Segundo", "Tercero", "Cuarto", "Quinto", "Sexto" }));
 
         jComboBox2.setBackground(new java.awt.Color(255, 255, 255));
         jComboBox2.setFont(new java.awt.Font("Segoe UI Emoji", 0, 12)); // NOI18N
-        jComboBox2.setForeground(new java.awt.Color(138, 149, 156));
+        jComboBox2.setForeground(new java.awt.Color(51, 51, 51));
         jComboBox2.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Mañana", "Tarde" }));
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
@@ -203,22 +210,12 @@ public Salones() {
 
         add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 80, 810, 150));
 
-        jButton1.setBackground(new java.awt.Color(58, 139, 155));
-        jButton1.setFont(new java.awt.Font("Segoe UI Emoji", 1, 12)); // NOI18N
-        jButton1.setForeground(new java.awt.Color(255, 255, 255));
-        jButton1.setText("Registrar salon");
-        add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(680, 20, 150, 40));
-
         jPanel2.setBackground(new java.awt.Color(255, 255, 255));
         jPanel2.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(224, 231, 235), 2));
 
         jLabel17.setFont(new java.awt.Font("Segoe UI Emoji", 0, 12)); // NOI18N
         jLabel17.setForeground(new java.awt.Color(103, 115, 124));
-        jLabel17.setText("Buscar por código de salón:");
-
-        jTextField12.setBackground(new java.awt.Color(255, 255, 255));
-        jTextField12.setForeground(new java.awt.Color(138, 149, 156));
-        jTextField12.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(207, 216, 222)));
+        jLabel17.setText("Buscar por salón:");
 
         jButton2.setBackground(new java.awt.Color(58, 139, 155));
         jButton2.setFont(new java.awt.Font("Segoe UI Emoji", 1, 12)); // NOI18N
@@ -226,7 +223,7 @@ public Salones() {
         jButton2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Vistas/Imagenes/lupa-consultar.png"))); // NOI18N
         jButton2.setText("Consultar");
 
-        tblEstudiantes.setModel(new javax.swing.table.DefaultTableModel(
+        tblSalones.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
                 {null, null, null, null},
@@ -237,8 +234,8 @@ public Salones() {
                 "Title 1", "Title 2", "Title 3", "Title 4"
             }
         ));
-        tblEstudiantes.setGridColor(new java.awt.Color(238, 243, 245));
-        jScrollPane2.setViewportView(tblEstudiantes);
+        tblSalones.setGridColor(new java.awt.Color(238, 243, 245));
+        jScrollPane2.setViewportView(tblSalones);
 
         jButton3.setBackground(new java.awt.Color(255, 255, 255));
         jButton3.setFont(new java.awt.Font("Segoe UI Emoji", 0, 12)); // NOI18N
@@ -252,45 +249,48 @@ public Salones() {
         jButton4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Vistas/Imagenes/lapiz-editar.png"))); // NOI18N
         jButton4.setText("Editar");
 
+        cmbBuscarSalon.setBackground(new java.awt.Color(255, 255, 255));
+        cmbBuscarSalon.setFont(new java.awt.Font("Segoe UI Emoji", 0, 12)); // NOI18N
+        cmbBuscarSalon.setForeground(new java.awt.Color(51, 51, 51));
+
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
         jPanel2Layout.setHorizontalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel2Layout.createSequentialGroup()
                 .addGap(16, 16, 16)
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 777, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addComponent(jLabel17)
-                        .addGap(18, 18, 18)
-                        .addComponent(jTextField12, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(18, 18, 18)
-                        .addComponent(jButton2))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
-                        .addComponent(jButton4)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(13, Short.MAX_VALUE))
+                .addComponent(jLabel17)
+                .addGap(12, 12, 12)
+                .addComponent(cmbBuscarSalon, javax.swing.GroupLayout.PREFERRED_SIZE, 182, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(jButton2))
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addGap(16, 16, 16)
+                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 777, javax.swing.GroupLayout.PREFERRED_SIZE))
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addGap(585, 585, 585)
+                .addComponent(jButton4)
+                .addGap(12, 12, 12)
+                .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel2Layout.createSequentialGroup()
+                .addGap(6, 6, 6)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addGap(12, 12, 12)
-                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jTextField12, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jLabel17)))
+                        .addGap(16, 16, 16)
+                        .addComponent(jLabel17))
                     .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addContainerGap()
-                        .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 213, Short.MAX_VALUE)
+                        .addGap(5, 5, 5)
+                        .addComponent(cmbBuscarSalon, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(12, 12, 12)
+                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 213, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton4, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(17, 17, 17))
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jButton4, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)))
         );
 
         add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 240, 810, 340));
@@ -298,7 +298,7 @@ public Salones() {
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton jButton1;
+    private javax.swing.JComboBox<String> cmbBuscarSalon;
     private javax.swing.JButton jButton2;
     private javax.swing.JButton jButton3;
     private javax.swing.JButton jButton4;
@@ -318,219 +318,205 @@ public Salones() {
     private javax.swing.JPanel jPanel2;
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JSpinner jSpinner1;
-    private javax.swing.JTextField jTextField12;
     private javax.swing.JTextField jTextField2;
     private javax.swing.JTextField jTextField4;
-    private javax.swing.JTable tblEstudiantes;
+    private javax.swing.JTable tblSalones;
     // End of variables declaration//GEN-END:variables
 
-private void configurarTabla() {
-    DefaultTableModel modelo = new DefaultTableModel(
-        new Object[]{"N.º", "Código", "Grado", "Sección",
-            "Capacidad", "Aula / Piso", "Turno"}, 0
-    ) {
-        @Override
-        public boolean isCellEditable(int fila, int columna) {
-            return false;
+    private void configurarTabla() {
+        DefaultTableModel modelo = new DefaultTableModel(
+                new Object[]{"N.º", "Código", "Grado", "Sección",
+                    "Capacidad", "Aula / Piso", "Turno"}, 0
+        ) {
+            @Override
+            public boolean isCellEditable(int fila, int columna) {
+                return false;
+            }
+        };
+
+        tblSalones.setModel(modelo);
+    }
+
+    private void actualizarTabla() {
+        DefaultTableModel modelo
+                = (DefaultTableModel) tblSalones.getModel();
+
+        modelo.setRowCount(0);
+
+        for (int i = 0; i < arregloSalones.getCantidad(); i++) {
+            Salon salon = arregloSalones.obtener(i);
+            modelo.addRow(salon.Registro(i + 1));
         }
-    };
 
-    tblEstudiantes.setModel(modelo);
-}
-
-private void actualizarTabla() {
-    DefaultTableModel modelo =
-        (DefaultTableModel) tblEstudiantes.getModel();
-
-    modelo.setRowCount(0);
-
-    for (int i = 0; i < arregloSalones.getCantidad(); i++) {
-        Salon salon = arregloSalones.obtener(i);
-        modelo.addRow(salon.Registro(i + 1));
-    }
-}
-
-private void registrarSalon() {
-    limpiarFormulario();
-    codigoOriginal = null;
-
-    jComboBox1.setSelectedIndex(0);
-    jComboBox2.setSelectedIndex(0);
-    jSpinner1.setValue(1);
-
-    jTextField2.requestFocus();
-}
-
-private void guardarSalon() {
-    String grado = jComboBox1.getSelectedItem().toString();
-    String seccion = jTextField2.getText().trim();
-    int capacidad = (Integer) jSpinner1.getValue();
-    String aulaPiso = jTextField4.getText().trim();
-    String turno = jComboBox2.getSelectedItem().toString();
-
-    if (seccion.isEmpty() || aulaPiso.isEmpty()) {
-        JOptionPane.showMessageDialog(this,
-            "Complete la sección y el aula/piso.");
-        return;
+        ComboUtil.cargar(cmbBuscarSalon, Catalogos.salones(), "Seleccione un salon");
     }
 
-    if (capacidad <= 0) {
-        JOptionPane.showMessageDialog(this,
-            "La capacidad debe ser mayor que cero.");
-        return;
-    }
+    private void guardarSalon() {
+        String grado = jComboBox1.getSelectedItem().toString();
+        String seccion = jTextField2.getText().trim();
+        int capacidad = (Integer) jSpinner1.getValue();
+        String aulaPiso = jTextField4.getText().trim();
+        String turno = jComboBox2.getSelectedItem().toString();
 
-    String codigo;
-
-    if (codigoOriginal == null) {
-        codigo = generarCodigo();
-    } else {
-        codigo = codigoOriginal;
-    }
-
-    Salon salon = new Salon(
-        codigo, grado, seccion, capacidad, aulaPiso, turno
-    );
-
-    boolean resultado;
-
-    if (codigoOriginal == null) {
-        resultado = arregloSalones.agregar(salon);
-    } else {
-        resultado = arregloSalones.actualizar(codigoOriginal, salon);
-    }
-
-    if (!resultado) {
-        JOptionPane.showMessageDialog(this,
-            "No se pudo guardar el salón. Verifique sus datos.");
-        return;
-    }
-
-
-boolean estabaEditando = codigoOriginal != null;
-
-AlmacenarSalones.Guardar(arregloSalones);
-actualizarTabla();
-limpiarFormulario();
-codigoOriginal = null;
-
-if (estabaEditando) {
-    JOptionPane.showMessageDialog(this,
-        "Salón actualizado correctamente.");
-} else {
-    JOptionPane.showMessageDialog(this,
-        "Salón registrado correctamente.");
-}
-}
-
-private String generarCodigo() {
-    int siguiente = arregloSalones.getCantidad() + 1;
-    String codigo;
-
-    do {
-        codigo = String.format("SAL%03d", siguiente);
-        siguiente++;
-    } while (arregloSalones.buscarPorCodigo(codigo) != null);
-
-    return codigo;
-}
-
-private void consultarSalon() {
-    String codigo = jTextField12.getText().trim();
-
-    if (codigo.isEmpty()) {
-        JOptionPane.showMessageDialog(this,
-            "Ingrese el código del salón que desea consultar.");
-        return;
-    }
-
-    Salon salon = arregloSalones.buscarPorCodigo(codigo);
-
-    if (salon == null) {
-        JOptionPane.showMessageDialog(this,
-            "No se encontró el salón.");
-        return;
-    }
-
-    cargarFormulario(salon);
-}
-
-private void editarSalon() {
-    int fila = tblEstudiantes.getSelectedRow();
-
-    if (fila == -1) {
-        JOptionPane.showMessageDialog(this,
-            "Seleccione un salón de la tabla.");
-        return;
-    }
-
-    int filaModelo = tblEstudiantes.convertRowIndexToModel(fila);
-    String codigo = tblEstudiantes.getModel()
-        .getValueAt(filaModelo, 1).toString();
-
-    Salon salon = arregloSalones.buscarPorCodigo(codigo);
-
-    if (salon != null) {
-        cargarFormulario(salon);
-        codigoOriginal = salon.getCodigo();
-    }
-}
-
-private void eliminarSalon() {
-    int fila = tblEstudiantes.getSelectedRow();
-
-    if (fila == -1) {
-        JOptionPane.showMessageDialog(this,
-            "Seleccione un salón de la tabla.");
-        return;
-    }
-
-    int filaModelo = tblEstudiantes.convertRowIndexToModel(fila);
-    String codigo = tblEstudiantes.getModel()
-        .getValueAt(filaModelo, 1).toString();
-
-    int respuesta = JOptionPane.showConfirmDialog(this,
-        "¿Está seguro de eliminar este salón?",
-        "Confirmar eliminación",
-        JOptionPane.YES_NO_OPTION);
-
-    if (respuesta == JOptionPane.YES_OPTION) {
-        if (arregloSalones.eliminar(codigo)) {
-            AlmacenarSalones.Guardar(arregloSalones);
-            actualizarTabla();
-            limpiarFormulario();
-            codigoOriginal = null;
-
+        if (seccion.isEmpty() || aulaPiso.isEmpty()) {
             JOptionPane.showMessageDialog(this,
-                "Salón eliminado correctamente.");
+                    "Complete la sección y el aula/piso.");
+            return;
+        }
+
+        if (capacidad <= 0) {
+            JOptionPane.showMessageDialog(this,
+                    "La capacidad debe ser mayor que cero.");
+            return;
+        }
+
+        String codigo;
+
+        if (codigoOriginal == null) {
+            codigo = generarCodigo();
+        } else {
+            codigo = codigoOriginal;
+        }
+
+        Salon salon = new Salon(
+                codigo, grado, seccion, capacidad, aulaPiso, turno
+        );
+
+        boolean resultado;
+
+        if (codigoOriginal == null) {
+            resultado = arregloSalones.agregar(salon);
+        } else {
+            resultado = arregloSalones.actualizar(codigoOriginal, salon);
+        }
+
+        if (!resultado) {
+            JOptionPane.showMessageDialog(this,
+                    "No se pudo guardar el salón. Verifique sus datos.");
+            return;
+        }
+
+        boolean estabaEditando = codigoOriginal != null;
+
+        AlmacenarSalones.Guardar(arregloSalones);
+        actualizarTabla();
+        limpiarFormulario();
+        codigoOriginal = null;
+
+        if (estabaEditando) {
+            JOptionPane.showMessageDialog(this,
+                    "Salón actualizado correctamente.");
+        } else {
+            JOptionPane.showMessageDialog(this,
+                    "Salón registrado correctamente.");
         }
     }
-}
 
-private void cargarFormulario(Salon salon) {
-    jComboBox1.setSelectedItem(salon.getGrado());
-    jTextField2.setText(salon.getSeccion());
-    jSpinner1.setValue(salon.getCapacidad());
-    jTextField4.setText(salon.getAulaPiso());
-    jComboBox2.setSelectedItem(salon.getTurno());
+    private String generarCodigo() {
+        int siguiente = arregloSalones.getCantidad() + 1;
+        String codigo;
 
-    jTextField12.setText(salon.getCodigo());
-}
+        do {
+            codigo = String.format("SAL%03d", siguiente);
+            siguiente++;
+        } while (arregloSalones.buscarPorCodigo(codigo) != null);
 
-private void limpiarFormulario() {
-    jTextField2.setText("");
-    jSpinner1.setValue(1);
-    jTextField4.setText("");
-    jTextField12.setText("");
-    jComboBox1.setSelectedIndex(0);
-    jComboBox2.setSelectedIndex(0);
-}
+        return codigo;
+    }
 
-private void cancelarOperacion() {
-    limpiarFormulario();
-    codigoOriginal = null;
-}
+    private void consultarSalon() {
+        String codigo = ComboUtil.valor(cmbBuscarSalon);
 
+        if (codigo.isEmpty()) {
+            JOptionPane.showMessageDialog(this,
+                    "Ingrese el código del salón que desea consultar.");
+            cmbBuscarSalon.requestFocusInWindow();
+            return;
+        }
 
+        Salon salon = arregloSalones.buscarPorCodigo(codigo);
+
+        if (salon == null) {
+            JOptionPane.showMessageDialog(this,
+                    "No se encontró el salón.");
+            return;
+        }
+
+        cargarFormulario(salon);
+    }
+
+    private void editarSalon() {
+        int fila = tblSalones.getSelectedRow();
+
+        if (fila == -1) {
+            JOptionPane.showMessageDialog(this,
+                    "Seleccione un salón de la tabla.");
+            return;
+        }
+
+        int filaModelo = tblSalones.convertRowIndexToModel(fila);
+        String codigo = tblSalones.getModel()
+                .getValueAt(filaModelo, 1).toString();
+
+        Salon salon = arregloSalones.buscarPorCodigo(codigo);
+
+        if (salon != null) {
+            cargarFormulario(salon);
+            codigoOriginal = salon.getCodigo();
+        }
+    }
+
+    private void eliminarSalon() {
+        int fila = tblSalones.getSelectedRow();
+
+        if (fila == -1) {
+            JOptionPane.showMessageDialog(this,
+                    "Seleccione un salón de la tabla.");
+            return;
+        }
+
+        int filaModelo = tblSalones.convertRowIndexToModel(fila);
+        String codigo = tblSalones.getModel()
+                .getValueAt(filaModelo, 1).toString();
+
+        int respuesta = JOptionPane.showConfirmDialog(this,
+                "¿Está seguro de eliminar este salón?",
+                "Confirmar eliminación",
+                JOptionPane.YES_NO_OPTION);
+
+        if (respuesta == JOptionPane.YES_OPTION) {
+            if (arregloSalones.eliminar(codigo)) {
+                AlmacenarSalones.Guardar(arregloSalones);
+                actualizarTabla();
+                limpiarFormulario();
+                codigoOriginal = null;
+
+                JOptionPane.showMessageDialog(this,
+                        "Salón eliminado correctamente.");
+            }
+        }
+    }
+
+    private void cargarFormulario(Salon salon) {
+        jComboBox1.setSelectedItem(salon.getGrado());
+        jTextField2.setText(salon.getSeccion());
+        jSpinner1.setValue(salon.getCapacidad());
+        jTextField4.setText(salon.getAulaPiso());
+        jComboBox2.setSelectedItem(salon.getTurno());
+    }
+
+    private void limpiarFormulario() {
+        jTextField2.setText("");
+        jSpinner1.setValue(1);
+        jTextField4.setText("");
+        cmbBuscarSalon.setSelectedIndex(0);
+        jComboBox1.setSelectedIndex(0);
+        jComboBox2.setSelectedIndex(0);
+    }
+
+    private void cancelarOperacion() {
+        limpiarFormulario();
+        codigoOriginal = null;
+    }
 
 }

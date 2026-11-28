@@ -1,4 +1,3 @@
-
 package Controlador;
 
 import java.awt.event.ActionEvent;
@@ -11,11 +10,14 @@ import Estudiantes.*;
 import Horario.*;
 import Salon.*;
 import Vistas.Paneles.*;
+import Vistas.Utilidades.ComboUtil;
+
 /**
  *
  * @author milag
  */
 public class ControladorMatriculas implements ActionListener {
+
     private final Matriculas vista;
     private ArregloMatriculas arregloMatriculas;
     private ArregloEstudiantes arregloEstudiantes;
@@ -61,7 +63,7 @@ public class ControladorMatriculas implements ActionListener {
 
     private void buscarEstudiante() {
         recargarDatos();
-        String dni = vista.txtBuscarDni.getText().trim();
+        String dni = ComboUtil.valor(vista.cboBuscarEstudiante);
         if (dni.isEmpty()) {
             estudianteActual = null;
             actualizarTarjetaEstudiante(null, null);
@@ -93,12 +95,11 @@ public class ControladorMatriculas implements ActionListener {
     private void guardarMatricula() {
         recargarDatos();
 
-        String dni = (estudianteActual != null)
-                ? estudianteActual.getDni()
-                : vista.txtBuscarDni.getText().trim();
+        // El DNI se toma siempre del combo, así no se matricula por error al estudiante anterior
+        String dni = ComboUtil.valor(vista.cboBuscarEstudiante);
 
         if (dni.isEmpty()) {
-            MensajeMat.Mostrar("Busque y seleccione un estudiante por DNI antes de matricular");
+            MensajeMat.Mostrar("Seleccione un estudiante antes de matricular");
             return;
         }
 
@@ -111,11 +112,11 @@ public class ControladorMatriculas implements ActionListener {
 
         String anio = vista.cbAñoLectivo.getSelectedItem().toString().trim();
         String grado = vista.cbGrado.getSelectedItem().toString().trim();
-        String codigoSalon = vista.txtCodigoSalon.getText().trim();
+        String codigoSalon = ComboUtil.valor(vista.cboSalon);
         String fecha = vista.txtFechaMatricula.getText().trim();
 
         if (codigoSalon.isEmpty()) {
-            MensajeMat.Mostrar("Ingrese el código del salón");
+            MensajeMat.Mostrar("Seleccione el salón");
             return;
         }
         if (fecha.isEmpty()) {
@@ -187,10 +188,10 @@ public class ControladorMatriculas implements ActionListener {
 
         codigoEnEdicion = mat.getCodigoMatricula();
         estudianteActual = arregloEstudiantes.buscarPorDni(mat.getDniEstudiante());
-        vista.txtBuscarDni.setText(mat.getDniEstudiante());
+        ComboUtil.seleccionar(vista.cboBuscarEstudiante, mat.getDniEstudiante());
         vista.cbAñoLectivo.setSelectedItem(mat.getAñoLectivo());
         vista.cbGrado.setSelectedItem(mat.getGrado());
-        vista.txtCodigoSalon.setText(mat.getCodigoSalon());
+        ComboUtil.seleccionar(vista.cboSalon, mat.getCodigoSalon());
         vista.txtFechaMatricula.setText(mat.getFechaMatricula());
         actualizarTarjetaEstudiante(estudianteActual, mat);
     }
@@ -262,7 +263,7 @@ public class ControladorMatriculas implements ActionListener {
         if (vista.cbGrado.getItemCount() > 0) {
             vista.cbGrado.setSelectedIndex(0);
         }
-        vista.txtCodigoSalon.setText("");
+        vista.cboSalon.setSelectedIndex(0);
         vista.txtFechaMatricula.setText(LocalDate.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy")));
     }
 

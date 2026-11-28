@@ -47,15 +47,14 @@ public class Docentes extends javax.swing.JPanel {
         jLabel18 = new javax.swing.JLabel();
         txtDireccion = new javax.swing.JTextField();
         txtTelefono = new javax.swing.JTextField();
-        btnRegistrar = new javax.swing.JButton();
         jPanel2 = new javax.swing.JPanel();
         jLabel17 = new javax.swing.JLabel();
-        txtDNI = new javax.swing.JTextField();
         btnConsultar = new javax.swing.JButton();
         jScrollPane2 = new javax.swing.JScrollPane();
         tblDocente = new javax.swing.JTable();
         btnEliminar = new javax.swing.JButton();
         btnEditar = new javax.swing.JButton();
+        cboBuscarDocente = new javax.swing.JComboBox<>();
 
         setBackground(new java.awt.Color(244, 247, 249));
         setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -77,42 +76,48 @@ public class Docentes extends javax.swing.JPanel {
         jLabel3.setForeground(new java.awt.Color(103, 115, 124));
         jLabel3.setText("N° de documento:");
 
-        txtDniDocente.setForeground(new java.awt.Color(138, 149, 156));
+        txtDniDocente.setBackground(new java.awt.Color(255, 255, 255));
+        txtDniDocente.setForeground(new java.awt.Color(51, 51, 51));
         txtDniDocente.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(207, 216, 222)));
 
         jLabel4.setFont(new java.awt.Font("Segoe UI Emoji", 0, 12)); // NOI18N
         jLabel4.setForeground(new java.awt.Color(103, 115, 124));
         jLabel4.setText("Nombre completo:");
 
-        txtNombreDocente.setForeground(new java.awt.Color(138, 149, 156));
+        txtNombreDocente.setBackground(new java.awt.Color(255, 255, 255));
+        txtNombreDocente.setForeground(new java.awt.Color(51, 51, 51));
         txtNombreDocente.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(207, 216, 222)));
 
         jLabel5.setFont(new java.awt.Font("Segoe UI Emoji", 0, 12)); // NOI18N
         jLabel5.setForeground(new java.awt.Color(103, 115, 124));
         jLabel5.setText("Apellido paterno:");
 
-        txtApellidoDocente.setForeground(new java.awt.Color(138, 149, 156));
+        txtApellidoDocente.setBackground(new java.awt.Color(255, 255, 255));
+        txtApellidoDocente.setForeground(new java.awt.Color(51, 51, 51));
         txtApellidoDocente.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(207, 216, 222)));
 
         jLabel6.setFont(new java.awt.Font("Segoe UI Emoji", 0, 12)); // NOI18N
         jLabel6.setForeground(new java.awt.Color(103, 115, 124));
         jLabel6.setText("Apellido materno:");
 
-        txtApellido2Docente.setForeground(new java.awt.Color(138, 149, 156));
+        txtApellido2Docente.setBackground(new java.awt.Color(255, 255, 255));
+        txtApellido2Docente.setForeground(new java.awt.Color(51, 51, 51));
         txtApellido2Docente.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(207, 216, 222)));
 
         jLabel7.setFont(new java.awt.Font("Segoe UI Emoji", 0, 12)); // NOI18N
         jLabel7.setForeground(new java.awt.Color(103, 115, 124));
         jLabel7.setText("Especialidad:");
 
-        txtEspecialidad.setForeground(new java.awt.Color(138, 149, 156));
+        txtEspecialidad.setBackground(new java.awt.Color(255, 255, 255));
+        txtEspecialidad.setForeground(new java.awt.Color(51, 51, 51));
         txtEspecialidad.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(207, 216, 222)));
 
         jLabel8.setFont(new java.awt.Font("Segoe UI Emoji", 0, 12)); // NOI18N
         jLabel8.setForeground(new java.awt.Color(103, 115, 124));
         jLabel8.setText("Correo electrónico:");
 
-        txtCorreo.setForeground(new java.awt.Color(138, 149, 156));
+        txtCorreo.setBackground(new java.awt.Color(255, 255, 255));
+        txtCorreo.setForeground(new java.awt.Color(51, 51, 51));
         txtCorreo.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(207, 216, 222)));
         txtCorreo.setPreferredSize(new java.awt.Dimension(64, 29));
 
@@ -123,6 +128,7 @@ public class Docentes extends javax.swing.JPanel {
         btnGuardar.setText("Guardar");
         btnGuardar.addActionListener(this::btnGuardarActionPerformed);
 
+        btnCancelar.setBackground(new java.awt.Color(255, 255, 255));
         btnCancelar.setFont(new java.awt.Font("Segoe UI Emoji", 0, 12)); // NOI18N
         btnCancelar.setForeground(new java.awt.Color(50, 52, 62));
         btnCancelar.setText("Cancelar");
@@ -135,11 +141,13 @@ public class Docentes extends javax.swing.JPanel {
         jLabel18.setForeground(new java.awt.Color(103, 115, 124));
         jLabel18.setText("Dirección:");
 
-        txtDireccion.setForeground(new java.awt.Color(138, 149, 156));
+        txtDireccion.setBackground(new java.awt.Color(255, 255, 255));
+        txtDireccion.setForeground(new java.awt.Color(51, 51, 51));
         txtDireccion.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(207, 216, 222)));
         txtDireccion.setPreferredSize(new java.awt.Dimension(64, 29));
 
-        txtTelefono.setForeground(new java.awt.Color(138, 149, 156));
+        txtTelefono.setBackground(new java.awt.Color(255, 255, 255));
+        txtTelefono.setForeground(new java.awt.Color(51, 51, 51));
         txtTelefono.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(207, 216, 222)));
         txtTelefono.setPreferredSize(new java.awt.Dimension(64, 29));
 
@@ -232,22 +240,12 @@ public class Docentes extends javax.swing.JPanel {
 
         add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 80, 810, 200));
 
-        btnRegistrar.setBackground(new java.awt.Color(58, 139, 155));
-        btnRegistrar.setFont(new java.awt.Font("Segoe UI Emoji", 1, 12)); // NOI18N
-        btnRegistrar.setForeground(new java.awt.Color(255, 255, 255));
-        btnRegistrar.setText("Registrar docente");
-        btnRegistrar.addActionListener(this::btnRegistrarActionPerformed);
-        add(btnRegistrar, new org.netbeans.lib.awtextra.AbsoluteConstraints(680, 20, 150, 40));
-
         jPanel2.setBackground(new java.awt.Color(255, 255, 255));
         jPanel2.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(224, 231, 235), 2));
 
         jLabel17.setFont(new java.awt.Font("Segoe UI Emoji", 0, 12)); // NOI18N
         jLabel17.setForeground(new java.awt.Color(103, 115, 124));
-        jLabel17.setText("Buscar por DNI:");
-
-        txtDNI.setForeground(new java.awt.Color(138, 149, 156));
-        txtDNI.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(207, 216, 222)));
+        jLabel17.setText("Buscar docente:");
 
         btnConsultar.setBackground(new java.awt.Color(58, 139, 155));
         btnConsultar.setFont(new java.awt.Font("Segoe UI Emoji", 1, 12)); // NOI18N
@@ -270,6 +268,7 @@ public class Docentes extends javax.swing.JPanel {
         tblDocente.setGridColor(new java.awt.Color(238, 243, 245));
         jScrollPane2.setViewportView(tblDocente);
 
+        btnEliminar.setBackground(new java.awt.Color(255, 255, 255));
         btnEliminar.setFont(new java.awt.Font("Segoe UI Emoji", 0, 12)); // NOI18N
         btnEliminar.setForeground(new java.awt.Color(50, 52, 62));
         btnEliminar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Vistas/Imagenes/tacho-eliminar.png"))); // NOI18N
@@ -281,24 +280,31 @@ public class Docentes extends javax.swing.JPanel {
         btnEditar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Vistas/Imagenes/lapiz-editar.png"))); // NOI18N
         btnEditar.setText("Editar");
 
+        cboBuscarDocente.setBackground(new java.awt.Color(255, 255, 255));
+        cboBuscarDocente.setFont(new java.awt.Font("Segoe UI Emoji", 0, 12)); // NOI18N
+        cboBuscarDocente.setForeground(new java.awt.Color(51, 51, 51));
+
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
         jPanel2Layout.setHorizontalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel2Layout.createSequentialGroup()
-                .addGap(16, 16, 16)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 777, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addComponent(jLabel17)
-                        .addGap(18, 18, 18)
-                        .addComponent(txtDNI, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(18, 18, 18)
-                        .addComponent(btnConsultar))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
+                        .addGap(585, 585, 585)
                         .addComponent(btnEditar)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(btnEliminar, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addGap(12, 12, 12)
+                        .addComponent(btnEliminar, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addGap(18, 18, 18)
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 775, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(jPanel2Layout.createSequentialGroup()
+                                .addComponent(jLabel17)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(cboBuscarDocente, javax.swing.GroupLayout.PREFERRED_SIZE, 234, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(18, 18, 18)
+                                .addComponent(btnConsultar)))))
                 .addContainerGap(13, Short.MAX_VALUE))
         );
         jPanel2Layout.setVerticalGroup(
@@ -306,20 +312,20 @@ public class Docentes extends javax.swing.JPanel {
             .addGroup(jPanel2Layout.createSequentialGroup()
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addGap(12, 12, 12)
+                        .addGap(18, 18, 18)
+                        .addComponent(jLabel17)
+                        .addGap(11, 11, 11))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
+                        .addGap(8, 8, 8)
                         .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(txtDNI, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jLabel17)))
-                    .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addContainerGap()
-                        .addComponent(btnConsultar, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                            .addComponent(cboBuscarDocente, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(btnConsultar, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE))))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 163, Short.MAX_VALUE)
-                .addGap(18, 18, 18)
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(btnEliminar, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnEditar, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(17, 17, 17))
+                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 178, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(btnEditar, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnEliminar, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)))
         );
 
         add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 290, 810, 290));
@@ -328,10 +334,6 @@ public class Docentes extends javax.swing.JPanel {
     private void btnGuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGuardarActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_btnGuardarActionPerformed
-
-    private void btnRegistrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRegistrarActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_btnRegistrarActionPerformed
 
     private void btnConsultarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnConsultarActionPerformed
         // TODO add your handling code here:
@@ -344,7 +346,7 @@ public class Docentes extends javax.swing.JPanel {
     public javax.swing.JButton btnEditar;
     public javax.swing.JButton btnEliminar;
     public javax.swing.JButton btnGuardar;
-    public javax.swing.JButton btnRegistrar;
+    public javax.swing.JComboBox<String> cboBuscarDocente;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel12;
     private javax.swing.JLabel jLabel17;
@@ -363,7 +365,6 @@ public class Docentes extends javax.swing.JPanel {
     public javax.swing.JTextField txtApellido2Docente;
     public javax.swing.JTextField txtApellidoDocente;
     public javax.swing.JTextField txtCorreo;
-    public javax.swing.JTextField txtDNI;
     public javax.swing.JTextField txtDireccion;
     public javax.swing.JTextField txtDniDocente;
     public javax.swing.JTextField txtEspecialidad;

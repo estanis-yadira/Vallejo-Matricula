@@ -1,5 +1,7 @@
 package Vistas.Paneles;
 
+import Vistas.Utilidades.Catalogos;
+import Vistas.Utilidades.ComboUtil;
 import Vistas.Utilidades.EstiloTabla;
 import java.time.format.DateTimeFormatter;
 import javax.swing.JSpinner;
@@ -19,6 +21,7 @@ public class Horarios extends javax.swing.JPanel {
     public Horarios() {
 
         initComponents();
+        
         EstiloTabla.aplicar(tblHorario);
         spHoraInicio.setModel(new SpinnerDateModel());
         JSpinner.DateEditor editor = new JSpinner.DateEditor(spHoraInicio, "HH:mm");
@@ -27,6 +30,13 @@ public class Horarios extends javax.swing.JPanel {
         spHoraFin.setModel(new SpinnerDateModel());
         JSpinner.DateEditor editor1 = new JSpinner.DateEditor(spHoraFin, "HH:mm");
         spHoraFin.setEditor(editor1);
+
+        // Se llenan ahora y cada vez que se muestra el panel
+        ComboUtil.alMostrar(this, () -> {
+            ComboUtil.cargar(cboSalon, Catalogos.salones(), "Seleccione un salón");
+            ComboUtil.cargar(cboCurso, Catalogos.cursos(), "Seleccione un curso");
+            ComboUtil.cargar(cboDocente, Catalogos.docentes(), "Seleccione un docente");
+        });
     }
 
     /**
@@ -43,9 +53,7 @@ public class Horarios extends javax.swing.JPanel {
         jPanel1 = new javax.swing.JPanel();
         jLabel3 = new javax.swing.JLabel();
         jLabel5 = new javax.swing.JLabel();
-        txtCodigoSalon = new javax.swing.JTextField();
         jLabel6 = new javax.swing.JLabel();
-        txtCodigoCurso = new javax.swing.JTextField();
         cboDia = new javax.swing.JComboBox<>();
         jLabel8 = new javax.swing.JLabel();
         jLabel12 = new javax.swing.JLabel();
@@ -53,21 +61,22 @@ public class Horarios extends javax.swing.JPanel {
         btnCancelar = new javax.swing.JButton();
         cboAnio = new javax.swing.JComboBox<>();
         jLabel4 = new javax.swing.JLabel();
-        cboGrado = new javax.swing.JComboBox<>();
         jLabel18 = new javax.swing.JLabel();
-        txtDniDocente = new javax.swing.JTextField();
         spHoraInicio = new javax.swing.JSpinner();
         spHoraFin = new javax.swing.JSpinner();
         jLabel19 = new javax.swing.JLabel();
-        btnRegistrar = new javax.swing.JButton();
+        cboSalon = new javax.swing.JComboBox<>();
+        cboCurso = new javax.swing.JComboBox<>();
+        cboDocente = new javax.swing.JComboBox<>();
+        cboGrado = new javax.swing.JComboBox<>();
         jPanel2 = new javax.swing.JPanel();
         jLabel17 = new javax.swing.JLabel();
-        txtDNI = new javax.swing.JTextField();
         btnConsultar = new javax.swing.JButton();
         jScrollPane2 = new javax.swing.JScrollPane();
         tblHorario = new javax.swing.JTable();
         btnEliminar = new javax.swing.JButton();
         btnEditar = new javax.swing.JButton();
+        cboBuscarHorario = new javax.swing.JComboBox<>();
 
         setBackground(new java.awt.Color(244, 247, 249));
         setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -84,48 +93,32 @@ public class Horarios extends javax.swing.JPanel {
 
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
         jPanel1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(224, 231, 235), 2));
-        jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jLabel3.setFont(new java.awt.Font("Segoe UI Emoji", 0, 12)); // NOI18N
         jLabel3.setForeground(new java.awt.Color(103, 115, 124));
         jLabel3.setText("Año lectivo:");
-        jPanel1.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(16, 17, -1, -1));
 
         jLabel5.setFont(new java.awt.Font("Segoe UI Emoji", 0, 12)); // NOI18N
         jLabel5.setForeground(new java.awt.Color(103, 115, 124));
         jLabel5.setText("Código del salón:");
-        jPanel1.add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(420, 17, -1, -1));
-
-        txtCodigoSalon.setForeground(new java.awt.Color(138, 149, 156));
-        txtCodigoSalon.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(207, 216, 222)));
-        txtCodigoSalon.addActionListener(this::txtCodigoSalonActionPerformed);
-        jPanel1.add(txtCodigoSalon, new org.netbeans.lib.awtextra.AbsoluteConstraints(420, 37, 176, 29));
 
         jLabel6.setFont(new java.awt.Font("Segoe UI Emoji", 0, 12)); // NOI18N
         jLabel6.setForeground(new java.awt.Color(103, 115, 124));
         jLabel6.setText("Código del curso:");
-        jPanel1.add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(614, 17, -1, -1));
 
-        txtCodigoCurso.setForeground(new java.awt.Color(138, 149, 156));
-        txtCodigoCurso.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(207, 216, 222)));
-        txtCodigoCurso.addActionListener(this::txtCodigoCursoActionPerformed);
-        jPanel1.add(txtCodigoCurso, new org.netbeans.lib.awtextra.AbsoluteConstraints(614, 37, 176, 29));
-
+        cboDia.setBackground(new java.awt.Color(255, 255, 255));
         cboDia.setFont(new java.awt.Font("Segoe UI Emoji", 0, 12)); // NOI18N
-        cboDia.setForeground(new java.awt.Color(138, 149, 156));
+        cboDia.setForeground(new java.awt.Color(51, 51, 51));
         cboDia.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Lunes", "Martes", "Miércoles", "Jueves", "Viernes" }));
         cboDia.addActionListener(this::cboDiaActionPerformed);
-        jPanel1.add(cboDia, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 98, 192, 29));
 
         jLabel8.setFont(new java.awt.Font("Segoe UI Emoji", 0, 12)); // NOI18N
         jLabel8.setForeground(new java.awt.Color(103, 115, 124));
         jLabel8.setText("Hora de inicio:");
-        jPanel1.add(jLabel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(420, 78, -1, -1));
 
         jLabel12.setFont(new java.awt.Font("Segoe UI Emoji", 0, 12)); // NOI18N
         jLabel12.setForeground(new java.awt.Color(103, 115, 124));
         jLabel12.setText("Día de la semana:");
-        jPanel1.add(jLabel12, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 78, -1, -1));
 
         btnGuardar.setBackground(new java.awt.Color(58, 139, 155));
         btnGuardar.setFont(new java.awt.Font("Segoe UI Emoji", 1, 12)); // NOI18N
@@ -133,70 +126,150 @@ public class Horarios extends javax.swing.JPanel {
         btnGuardar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Vistas/Imagenes/guardar.png"))); // NOI18N
         btnGuardar.setText("Guardar");
         btnGuardar.addActionListener(this::btnGuardarActionPerformed);
-        jPanel1.add(btnGuardar, new org.netbeans.lib.awtextra.AbsoluteConstraints(700, 150, -1, 35));
 
+        btnCancelar.setBackground(new java.awt.Color(255, 255, 255));
         btnCancelar.setFont(new java.awt.Font("Segoe UI Emoji", 0, 12)); // NOI18N
         btnCancelar.setForeground(new java.awt.Color(50, 52, 62));
         btnCancelar.setText("Cancelar");
         btnCancelar.addActionListener(this::btnCancelarActionPerformed);
-        jPanel1.add(btnCancelar, new org.netbeans.lib.awtextra.AbsoluteConstraints(600, 150, 84, 35));
 
+        cboAnio.setBackground(new java.awt.Color(255, 255, 255));
         cboAnio.setFont(new java.awt.Font("Segoe UI Emoji", 0, 12)); // NOI18N
-        cboAnio.setForeground(new java.awt.Color(138, 149, 156));
+        cboAnio.setForeground(new java.awt.Color(51, 51, 51));
         cboAnio.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "2026", "2025" }));
         cboAnio.addActionListener(this::cboAnioActionPerformed);
-        jPanel1.add(cboAnio, new org.netbeans.lib.awtextra.AbsoluteConstraints(16, 37, 176, 29));
 
         jLabel4.setFont(new java.awt.Font("Segoe UI Emoji", 0, 12)); // NOI18N
         jLabel4.setForeground(new java.awt.Color(103, 115, 124));
         jLabel4.setText("Grado:");
-        jPanel1.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 17, -1, -1));
-
-        cboGrado.setFont(new java.awt.Font("Segoe UI Emoji", 0, 12)); // NOI18N
-        cboGrado.setForeground(new java.awt.Color(138, 149, 156));
-        cboGrado.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Primero", "Segundo", "Tercero", "Cuarto", "Quinto", "Sexto" }));
-        cboGrado.addActionListener(this::cboGradoActionPerformed);
-        jPanel1.add(cboGrado, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 37, 192, 29));
 
         jLabel18.setFont(new java.awt.Font("Segoe UI Emoji", 0, 12)); // NOI18N
         jLabel18.setForeground(new java.awt.Color(103, 115, 124));
         jLabel18.setText("DNI del docente a cargo:");
-        jPanel1.add(jLabel18, new org.netbeans.lib.awtextra.AbsoluteConstraints(16, 78, -1, -1));
-
-        txtDniDocente.setForeground(new java.awt.Color(138, 149, 156));
-        txtDniDocente.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(207, 216, 222)));
-        txtDniDocente.addActionListener(this::txtDniDocenteActionPerformed);
-        jPanel1.add(txtDniDocente, new org.netbeans.lib.awtextra.AbsoluteConstraints(16, 98, 176, 29));
 
         spHoraInicio.setFont(new java.awt.Font("Segoe UI Emoji", 0, 12)); // NOI18N
-        jPanel1.add(spHoraInicio, new org.netbeans.lib.awtextra.AbsoluteConstraints(420, 98, 176, 30));
 
         spHoraFin.setFont(new java.awt.Font("Segoe UI Emoji", 0, 12)); // NOI18N
-        jPanel1.add(spHoraFin, new org.netbeans.lib.awtextra.AbsoluteConstraints(614, 98, 176, 30));
 
         jLabel19.setFont(new java.awt.Font("Segoe UI Emoji", 0, 12)); // NOI18N
         jLabel19.setForeground(new java.awt.Color(103, 115, 124));
         jLabel19.setText("Hora de fin:");
-        jPanel1.add(jLabel19, new org.netbeans.lib.awtextra.AbsoluteConstraints(614, 78, -1, -1));
+
+        cboSalon.setBackground(new java.awt.Color(255, 255, 255));
+        cboSalon.setFont(new java.awt.Font("Segoe UI Emoji", 0, 12)); // NOI18N
+        cboSalon.setForeground(new java.awt.Color(51, 51, 51));
+
+        cboCurso.setBackground(new java.awt.Color(255, 255, 255));
+        cboCurso.setFont(new java.awt.Font("Segoe UI Emoji", 0, 12)); // NOI18N
+        cboCurso.setForeground(new java.awt.Color(51, 51, 51));
+
+        cboDocente.setBackground(new java.awt.Color(255, 255, 255));
+        cboDocente.setFont(new java.awt.Font("Segoe UI Emoji", 0, 12)); // NOI18N
+        cboDocente.setForeground(new java.awt.Color(51, 51, 51));
+
+        cboGrado.setBackground(new java.awt.Color(255, 255, 255));
+        cboGrado.setFont(new java.awt.Font("Segoe UI Emoji", 0, 12)); // NOI18N
+        cboGrado.setForeground(new java.awt.Color(51, 51, 51));
+        cboGrado.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Primero ", "Segundo", "Tercero", "Cuarto", "Quinto", "Sexto" }));
+
+        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
+        jPanel1.setLayout(jPanel1Layout);
+        jPanel1Layout.setHorizontalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(14, 14, 14)
+                        .addComponent(jLabel3)
+                        .addGap(132, 132, 132)
+                        .addComponent(jLabel4)
+                        .addGap(175, 175, 175)
+                        .addComponent(jLabel5)
+                        .addGap(101, 101, 101)
+                        .addComponent(jLabel6))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(14, 14, 14)
+                        .addComponent(jLabel18)
+                        .addGap(61, 61, 61)
+                        .addComponent(jLabel12)
+                        .addGap(116, 116, 116)
+                        .addComponent(jLabel8)
+                        .addGap(116, 116, 116)
+                        .addComponent(jLabel19))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(598, 598, 598)
+                        .addComponent(btnCancelar, javax.swing.GroupLayout.PREFERRED_SIZE, 84, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(16, 16, 16)
+                        .addComponent(btnGuardar))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(14, 14, 14)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addComponent(cboAnio, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(18, 18, 18)
+                                .addComponent(cboGrado, javax.swing.GroupLayout.PREFERRED_SIZE, 192, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(18, 18, 18)
+                                .addComponent(cboSalon, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addComponent(cboDocente, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(18, 18, 18)
+                                .addComponent(cboDia, javax.swing.GroupLayout.PREFERRED_SIZE, 192, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(18, 18, 18)
+                                .addComponent(spHoraInicio, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addGap(18, 18, 18)
+                                .addComponent(spHoraFin, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addGap(18, 18, 18)
+                                .addComponent(cboCurso, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE)))))
+                .addGap(10, 10, 10))
+        );
+        jPanel1Layout.setVerticalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGap(15, 15, 15)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel3)
+                    .addComponent(jLabel4)
+                    .addComponent(jLabel5)
+                    .addComponent(jLabel6))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                    .addComponent(cboAnio)
+                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(cboSalon, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(cboCurso, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(cboGrado))
+                .addGap(12, 12, 12)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel18)
+                    .addComponent(jLabel12)
+                    .addComponent(jLabel8)
+                    .addComponent(jLabel19))
+                .addGap(3, 3, 3)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(cboDocente, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(spHoraInicio, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(cboDia, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(spHoraFin, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(24, 24, 24)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(btnCancelar, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnGuardar, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)))
+        );
 
         add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 80, 810, 200));
 
-        btnRegistrar.setBackground(new java.awt.Color(58, 139, 155));
-        btnRegistrar.setFont(new java.awt.Font("Segoe UI Emoji", 1, 12)); // NOI18N
-        btnRegistrar.setForeground(new java.awt.Color(255, 255, 255));
-        btnRegistrar.setText("Registrar horario");
-        btnRegistrar.addActionListener(this::btnRegistrarActionPerformed);
-        add(btnRegistrar, new org.netbeans.lib.awtextra.AbsoluteConstraints(680, 20, 150, 40));
-
         jPanel2.setBackground(new java.awt.Color(255, 255, 255));
         jPanel2.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(224, 231, 235), 2));
+        jPanel2.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jLabel17.setFont(new java.awt.Font("Segoe UI Emoji", 0, 12)); // NOI18N
         jLabel17.setForeground(new java.awt.Color(103, 115, 124));
-        jLabel17.setText("Buscar por DNI:");
-
-        txtDNI.setForeground(new java.awt.Color(138, 149, 156));
-        txtDNI.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(207, 216, 222)));
+        jLabel17.setText("Buscar horario:");
+        jPanel2.add(jLabel17, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 20, -1, -1));
 
         btnConsultar.setBackground(new java.awt.Color(58, 139, 155));
         btnConsultar.setFont(new java.awt.Font("Segoe UI Emoji", 1, 12)); // NOI18N
@@ -204,6 +277,7 @@ public class Horarios extends javax.swing.JPanel {
         btnConsultar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Vistas/Imagenes/lupa-consultar.png"))); // NOI18N
         btnConsultar.setText("Consultar");
         btnConsultar.addActionListener(this::btnConsultarActionPerformed);
+        jPanel2.add(btnConsultar, new org.netbeans.lib.awtextra.AbsoluteConstraints(340, 10, -1, 35));
 
         tblHorario.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -219,11 +293,15 @@ public class Horarios extends javax.swing.JPanel {
         tblHorario.setGridColor(new java.awt.Color(238, 243, 245));
         jScrollPane2.setViewportView(tblHorario);
 
+        jPanel2.add(jScrollPane2, new org.netbeans.lib.awtextra.AbsoluteConstraints(18, 55, 777, 180));
+
+        btnEliminar.setBackground(new java.awt.Color(255, 255, 255));
         btnEliminar.setFont(new java.awt.Font("Segoe UI Emoji", 0, 12)); // NOI18N
         btnEliminar.setForeground(new java.awt.Color(50, 52, 62));
         btnEliminar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Vistas/Imagenes/tacho-eliminar.png"))); // NOI18N
         btnEliminar.setText("Eliminar");
         btnEliminar.addActionListener(this::btnEliminarActionPerformed);
+        jPanel2.add(btnEliminar, new org.netbeans.lib.awtextra.AbsoluteConstraints(690, 247, 105, 35));
 
         btnEditar.setBackground(new java.awt.Color(58, 139, 155));
         btnEditar.setFont(new java.awt.Font("Segoe UI Emoji", 1, 12)); // NOI18N
@@ -231,47 +309,12 @@ public class Horarios extends javax.swing.JPanel {
         btnEditar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Vistas/Imagenes/lapiz-editar.png"))); // NOI18N
         btnEditar.setText("Editar");
         btnEditar.addActionListener(this::btnEditarActionPerformed);
+        jPanel2.add(btnEditar, new org.netbeans.lib.awtextra.AbsoluteConstraints(587, 247, -1, 35));
 
-        javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
-        jPanel2.setLayout(jPanel2Layout);
-        jPanel2Layout.setHorizontalGroup(
-            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel2Layout.createSequentialGroup()
-                .addGap(16, 16, 16)
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 777, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addComponent(jLabel17)
-                        .addGap(18, 18, 18)
-                        .addComponent(txtDNI, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(18, 18, 18)
-                        .addComponent(btnConsultar))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
-                        .addComponent(btnEditar)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(btnEliminar, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(13, Short.MAX_VALUE))
-        );
-        jPanel2Layout.setVerticalGroup(
-            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel2Layout.createSequentialGroup()
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addGap(12, 12, 12)
-                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(txtDNI, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jLabel17)))
-                    .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addContainerGap()
-                        .addComponent(btnConsultar, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 180, Short.MAX_VALUE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(btnEliminar, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnEditar, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap())
-        );
+        cboBuscarHorario.setBackground(new java.awt.Color(255, 255, 255));
+        cboBuscarHorario.setFont(new java.awt.Font("Segoe UI Emoji", 0, 12)); // NOI18N
+        cboBuscarHorario.setForeground(new java.awt.Color(51, 51, 51));
+        jPanel2.add(cboBuscarHorario, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 10, 210, 30));
 
         add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 290, 810, 290));
     }// </editor-fold>//GEN-END:initComponents
@@ -280,29 +323,9 @@ public class Horarios extends javax.swing.JPanel {
         // TODO add your handling code here:
     }//GEN-LAST:event_cboAnioActionPerformed
 
-    private void cboGradoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cboGradoActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_cboGradoActionPerformed
-
-    private void txtDniDocenteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtDniDocenteActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_txtDniDocenteActionPerformed
-
     private void cboDiaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cboDiaActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_cboDiaActionPerformed
-
-    private void txtCodigoSalonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtCodigoSalonActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_txtCodigoSalonActionPerformed
-
-    private void txtCodigoCursoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtCodigoCursoActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_txtCodigoCursoActionPerformed
-
-    private void btnRegistrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRegistrarActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_btnRegistrarActionPerformed
 
     private void btnCancelarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelarActionPerformed
         // TODO add your handling code here:
@@ -331,10 +354,13 @@ public class Horarios extends javax.swing.JPanel {
     public javax.swing.JButton btnEditar;
     public javax.swing.JButton btnEliminar;
     public javax.swing.JButton btnGuardar;
-    public javax.swing.JButton btnRegistrar;
     public javax.swing.JComboBox<String> cboAnio;
+    public javax.swing.JComboBox<String> cboBuscarHorario;
+    public javax.swing.JComboBox<String> cboCurso;
     public javax.swing.JComboBox<String> cboDia;
+    public javax.swing.JComboBox<String> cboDocente;
     public javax.swing.JComboBox<String> cboGrado;
+    public javax.swing.JComboBox<String> cboSalon;
     public javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel12;
     private javax.swing.JLabel jLabel17;
@@ -352,9 +378,5 @@ public class Horarios extends javax.swing.JPanel {
     public javax.swing.JSpinner spHoraFin;
     public javax.swing.JSpinner spHoraInicio;
     public javax.swing.JTable tblHorario;
-    public javax.swing.JTextField txtCodigoCurso;
-    public javax.swing.JTextField txtCodigoSalon;
-    public javax.swing.JTextField txtDNI;
-    public javax.swing.JTextField txtDniDocente;
     // End of variables declaration//GEN-END:variables
 }

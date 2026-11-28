@@ -7,33 +7,34 @@ import java.time.ZoneId;
 import java.util.Calendar;
 import java.util.Date;
 import javax.swing.JSpinner;
+import Vistas.Utilidades.ComboUtil;
 
 public class ProcesosparaHorarios {
 
     public static void LimpiarEntradas(Horarios h) {
         h.cboAnio.setSelectedIndex(0);
-        h.cboGrado.setSelectedIndex(0);
         h.cboDia.setSelectedIndex(0);
-        h.txtDniDocente.setText("");
-        h.txtCodigoSalon.setText("");
-        h.txtCodigoCurso.setText("");
+        h.cboGrado.setSelectedIndex(0);
+        h.cboDocente.setSelectedIndex(0);
+        h.cboSalon.setSelectedIndex(0);
+        h.cboCurso.setSelectedIndex(0);
         h.spHoraInicio.setValue(horaADate(7, 0));
         h.spHoraFin.setValue(horaADate(8, 0));
     }
 
     public static Horario LeerHorario(Horarios h) {
-        String dni = h.txtDniDocente.getText().trim();
-        String salon = h.txtCodigoSalon.getText().trim();
-        String curso = h.txtCodigoCurso.getText().trim();
+        String dni = ComboUtil.valor(h.cboDocente);
+        String salon = ComboUtil.valor(h.cboSalon);
+        String curso = ComboUtil.valor(h.cboCurso);
 
         if (dni.isEmpty()) {
-            throw new IllegalArgumentException("Ingrese el DNI del docente a cargo");
+            throw new IllegalArgumentException("Seleccione el docente a cargo");
         }
         if (salon.isEmpty()) {
-            throw new IllegalArgumentException("Ingrese el código del salón");
+            throw new IllegalArgumentException("Seleccione el salón");
         }
         if (curso.isEmpty()) {
-            throw new IllegalArgumentException("Ingrese el código del curso");
+            throw new IllegalArgumentException("Seleccione el curso");
         }
 
         LocalTime inicio = leerHora(h.spHoraInicio);
@@ -58,9 +59,9 @@ public class ProcesosparaHorarios {
         h.cboAnio.setSelectedItem(hor.getAnio());
         h.cboGrado.setSelectedItem(hor.getGrado());
         h.cboDia.setSelectedItem(hor.getDia());
-        h.txtDniDocente.setText(hor.getDniDocente());
-        h.txtCodigoSalon.setText(hor.getCodigoSalon());
-        h.txtCodigoCurso.setText(hor.getCodigoCurso());
+        ComboUtil.seleccionar(h.cboDocente, hor.getDniDocente());
+        ComboUtil.seleccionar(h.cboSalon, hor.getCodigoSalon());
+        ComboUtil.seleccionar(h.cboCurso, hor.getCodigoCurso());
         LocalTime i = LocalTime.parse(hor.getHoraInicio());
         LocalTime f = LocalTime.parse(hor.getHoraFin());
         h.spHoraInicio.setValue(horaADate(i.getHour(), i.getMinute()));

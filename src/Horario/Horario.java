@@ -5,7 +5,8 @@ import java.io.Serializable;
 public class Horario implements Serializable {
 
     private static final long serialVersionUID = 1L;
-
+    
+    private String codigo;
     private String anio;
     private String grado;
     private String dniDocente;
@@ -84,5 +85,13 @@ public class Horario implements Serializable {
 
     public void setHoraFin(String horaFin) {
         this.horaFin = horaFin;
+    }
+
+    public String getCodigo() {
+        return codigo;
+    }
+
+    public void setCodigo(String codigo) {
+        this.codigo = codigo;
     }
 }
