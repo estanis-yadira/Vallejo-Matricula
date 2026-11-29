@@ -66,10 +66,12 @@ public class ProcesoMatriculas {
         tabla.setModel(modelo);
 
         Matricula[] filtradas = arreglo.filtrar(anioLectivo, grado, codigoSalon);
+        Object[][] filas = new Object[filtradas.length][TITULOS_REPORTE.length];
+
         for (int i = 0; i < filtradas.length; i++) {
             Matricula m = filtradas[i];
             Estudiante est = estudiantes.buscarPorDni(m.getDniEstudiante());
-            Object[] fila = {
+            filas[i] = new Object[]{
                 i + 1,
                 m.getDniEstudiante(),
                 est != null ? nombreCompletoEstudiante(est) : "No registrado",
@@ -80,7 +82,13 @@ public class ProcesoMatriculas {
                 m.getCodigoSalon(),
                 m.getFechaMatricula()
             };
-            modelo.addRow(fila);
+        }
+
+        ordenarEstudiantes(filas);
+
+        for (int i = 0; i < filas.length; i++) {
+            filas[i][0] = i + 1;
+            modelo.addRow(filas[i]);
         }
     }
 
@@ -103,4 +111,30 @@ public class ProcesoMatriculas {
         }
         return sb.toString();
     }
+    
+    //ordenamiento de estudiantes (A-Z)
+    public static void ordenarEstudiantes (Object[][] filas){
+      if(filas == null || filas.length <= 1)  {
+          return;
+      }
+      for (int i = 0; i < filas.length - 1; i++) {
+            for (int j = 0; j < filas.length - 1 - i; j++) {
+                String nombreA = filas[j][2] != null ? filas[j][2].toString().trim() : "";
+                String nombreB = filas[j + 1][2] != null ? filas[j + 1][2].toString().trim() : "";
+
+                int cmp = nombreA.compareToIgnoreCase(nombreB);
+                if (cmp == 0) {
+                    String dniA = filas[j][1] != null ? filas[j][1].toString() : "";
+                    String dniB = filas[j + 1][1] != null ? filas[j + 1][1].toString() : "";
+                    cmp = dniA.compareToIgnoreCase(dniB);
+                }
+
+                if (cmp > 0) {
+                    Object[] temp = filas[j];
+                    filas[j] = filas[j + 1];
+                    filas[j + 1] = temp;
+                }
+            }
+        }
+}
 }

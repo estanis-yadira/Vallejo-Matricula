@@ -13,7 +13,7 @@ import Vistas.Utilidades.ComboUtil;
  * @author milag
  */
 public class ControladorReportes implements ActionListener {
-    private final Reportes vista;
+   private final Reportes vista;
     private ArregloMatriculas arregloMatriculas;
     private ArregloEstudiantes arregloEstudiantes;
 
@@ -22,6 +22,9 @@ public class ControladorReportes implements ActionListener {
         recargarDatos();
 
         this.vista.btnConsulta.addActionListener(this);
+        this.vista.btnExportarPdf.addActionListener(this);
+        this.vista.btnExportarExcel.addActionListener(this);
+
         cargarReporte(false);
     }
 
@@ -34,6 +37,13 @@ public class ControladorReportes implements ActionListener {
     public void actionPerformed(ActionEvent e) {
         if (e.getSource() == vista.btnConsulta) {
             cargarReporte(true);
+        } else if (e.getSource() == vista.btnExportarPdf) {
+            System.out.println("Clic en PDF");
+            ExportarReportes.exportarAPdf(
+                    vista, vista.tblReportes, "Reporte de Estudiantes Matriculados");
+        } else if (e.getSource() == vista.btnExportarExcel) {
+            System.out.println("Clic en Excel");
+            ExportarReportes.exportarAExcel(vista, vista.tblReportes);
         }
     }
 
