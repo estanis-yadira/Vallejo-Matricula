@@ -231,7 +231,7 @@ public class Dashboard extends javax.swing.JPanel {
 
         jLabel11.setFont(new java.awt.Font("Segoe UI Emoji", 0, 15)); // NOI18N
         jLabel11.setForeground(new java.awt.Color(103, 115, 124));
-        jLabel11.setText("Lista de alumno matriculados en el período lectivo 2026:");
+        jLabel11.setText("Lista de alumnos matriculados:");
 
         javax.swing.GroupLayout jPanel8Layout = new javax.swing.GroupLayout(jPanel8);
         jPanel8.setLayout(jPanel8Layout);

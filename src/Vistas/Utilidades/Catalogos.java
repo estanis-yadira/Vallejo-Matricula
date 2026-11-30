@@ -21,14 +21,14 @@ public class Catalogos {
         List<Opcion> lista = new ArrayList<>();
         ListaDocente docentes = AlmacenarDocentes.Recuperar();
 
-        Nodo nodo = docentes.ini;            
+        Nodo nodo = docentes.ini;
         while (nodo != null) {
-            Docente d = nodo.doc;           
+            Docente d = nodo.doc;
             lista.add(new Opcion(
-                    d.getDni(), 
+                    d.getDni(),
                     d.getApellidoP() + ", " + d.getNombre() + " (" + d.getDni() + ")"
             ));
-            nodo = nodo.sig; 
+            nodo = nodo.sig;
         }
         return lista;
     }
@@ -44,9 +44,24 @@ public class Catalogos {
         return lista;
     }
 
+    // Solo los cursos de un grado
+    public static List<Opcion> cursosPorGrado(String grado) {
+        List<Opcion> lista = new ArrayList<>();
+        String buscado = (grado == null) ? "" : grado.trim();
+        for (Curso c : AlmacenarCursos.Recuperar().obtenerTodos()) {
+            if (c.getGrado() != null && c.getGrado().trim().equalsIgnoreCase(buscado)) {
+                lista.add(new Opcion(
+                        c.getCodigo(),
+                        c.getCodigo() + " - " + c.getNombre()
+                ));
+            }
+        }
+        return lista;
+    }
+
     public static List<Opcion> salones() {
         List<Opcion> lista = new ArrayList<>();
-        for (Salon s : AlmacenarSalones.Recuperar().obtenerTodos()) {  
+        for (Salon s : AlmacenarSalones.Recuperar().obtenerTodos()) {
             lista.add(new Opcion(
                     s.getCodigo(), // ← AJUSTAR
                     s.getCodigo() + " - " + s.getGrado() + " " + s.getSeccion()

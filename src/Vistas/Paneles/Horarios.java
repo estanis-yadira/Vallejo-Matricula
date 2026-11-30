@@ -21,7 +21,7 @@ public class Horarios extends javax.swing.JPanel {
     public Horarios() {
 
         initComponents();
-        
+
         EstiloTabla.aplicar(tblHorario);
         spHoraInicio.setModel(new SpinnerDateModel());
         JSpinner.DateEditor editor = new JSpinner.DateEditor(spHoraInicio, "HH:mm");
@@ -31,12 +31,29 @@ public class Horarios extends javax.swing.JPanel {
         JSpinner.DateEditor editor1 = new JSpinner.DateEditor(spHoraFin, "HH:mm");
         spHoraFin.setEditor(editor1);
 
-        // Se llenan ahora y cada vez que se muestra el panel
+        // El docente se carga ANTES que los cursos, para que al elegir un curso
+        // su docente ya exista en el combo
         ComboUtil.alMostrar(this, () -> {
             ComboUtil.cargar(cboSalon, Catalogos.salones(), "Seleccione un salón");
-            ComboUtil.cargar(cboCurso, Catalogos.cursos(), "Seleccione un curso");
-            ComboUtil.cargar(cboDocente, Catalogos.docentes(), "Seleccione un docente");
+            ComboUtil.cargar(cboDocente, Catalogos.docentes(), "Docente del curso");
+            cargarCursosDelGrado();
         });
+
+        // El docente es solo informativo: se toma del curso y no se puede cambiar
+        cboDocente.setEnabled(false);
+        // Al cambiar el grado, el combo de cursos solo muestra los de ese grado
+        cboGrado.addActionListener(e -> cargarCursosDelGrado());
+    }
+
+    // Llena el combo de cursos solo con los cursos del grado seleccionado
+    public void cargarCursosDelGrado() {
+        Object item = cboGrado.getSelectedItem();
+        String grado = (item == null) ? "" : item.toString();
+        java.util.List<Vistas.Utilidades.Opcion> cursos = Catalogos.cursosPorGrado(grado);
+        String textoInicial = cursos.isEmpty()
+                ? "No hay cursos para " + grado.trim()
+                : "Seleccione un curso";
+        ComboUtil.cargar(cboCurso, cursos, textoInicial);
     }
 
     /**

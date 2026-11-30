@@ -1,6 +1,11 @@
 package Modelo;
 
 import Estudiantes.Estudiante;
+import Cursos.ArregloCursos;
+import Cursos.Curso;
+import Horario.Horario;
+import java.util.List;
+import java.util.TreeSet;
 import javax.swing.JTable;
 import javax.swing.table.DefaultTableModel;
 
@@ -92,6 +97,51 @@ public class ProcesoMatriculas {
         }
     }
 
+    public static final String[] DIAS = {"Lunes", "Martes", "Miércoles", "Jueves", "Viernes"};
+
+    // Dibuja el horario de un salón en cuadrícula: filas = horas, columnas = días
+    public static void mostrarHorarioSalon(JTable tabla, List<Horario> horarios, ArregloCursos cursos) {
+        String[] titulos = {"Hora", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes"};
+        DefaultTableModel modelo = new DefaultTableModel(null, titulos) {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        };
+        tabla.setModel(modelo);
+
+        // 1) Franjas horarias distintas, ordenadas ("07:00 - 08:00", "08:00 - 09:00", ...)
+        TreeSet<String> franjas = new TreeSet<>();
+        for (Horario h : horarios) {
+            franjas.add(h.getHoraInicio() + " - " + h.getHoraFin());
+        }
+
+        // 2) Una fila por franja; en cada día se coloca el nombre del curso
+        for (String franja : franjas) {
+            Object[] fila = new Object[titulos.length];
+            fila[0] = franja;
+            for (int d = 0; d < DIAS.length; d++) {
+                StringBuilder celda = new StringBuilder();
+                for (Horario h : horarios) {
+                    String franjaH = h.getHoraInicio() + " - " + h.getHoraFin();
+                    if (franjaH.equals(franja) && DIAS[d].equalsIgnoreCase(h.getDia().trim())) {
+                        if (celda.length() > 0) {
+                            celda.append(" / ");
+                        }
+                        celda.append(nombreCurso(cursos, h.getCodigoCurso()));
+                    }
+                }
+                fila[d + 1] = celda.toString();
+            }
+            modelo.addRow(fila);
+        }
+    }
+
+    private static String nombreCurso(ArregloCursos cursos, String codigoCurso) {
+        Curso c = cursos.buscarPorCodigo(codigoCurso);
+        return (c != null) ? c.getNombre() : codigoCurso;
+    }
+
     private static String unirNoVacio(String a, String b, String c) {
         StringBuilder sb = new StringBuilder();
         if (a != null && !a.trim().isEmpty()) {
@@ -111,13 +161,13 @@ public class ProcesoMatriculas {
         }
         return sb.toString();
     }
-    
+
     //ordenamiento de estudiantes (A-Z)
-    public static void ordenarEstudiantes (Object[][] filas){
-      if(filas == null || filas.length <= 1)  {
-          return;
-      }
-      for (int i = 0; i < filas.length - 1; i++) {
+    public static void ordenarEstudiantes(Object[][] filas) {
+        if (filas == null || filas.length <= 1) {
+            return;
+        }
+        for (int i = 0; i < filas.length - 1; i++) {
             for (int j = 0; j < filas.length - 1 - i; j++) {
                 String nombreA = filas[j][2] != null ? filas[j][2].toString().trim() : "";
                 String nombreB = filas[j + 1][2] != null ? filas[j + 1][2].toString().trim() : "";
@@ -136,5 +186,5 @@ public class ProcesoMatriculas {
                 }
             }
         }
-}
+    }
 }

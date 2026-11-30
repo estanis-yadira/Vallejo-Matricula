@@ -420,7 +420,7 @@
             <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
               <Color blue="7c" green="73" red="67" type="rgb"/>
             </Property>
-            <Property name="text" type="java.lang.String" value="Lista de alumno matriculados en el per&#xed;odo lectivo 2026:"/>
+            <Property name="text" type="java.lang.String" value="Lista de alumnos matriculados:"/>
           </Properties>
         </Component>
       </SubComponents>

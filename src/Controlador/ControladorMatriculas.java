@@ -5,11 +5,11 @@ import java.awt.event.ActionListener;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import Modelo.*;
-import Docente.*;
 import Estudiantes.*;
-import Horario.*;
 import Salon.*;
-import Vistas.Paneles.*;
+import Cursos.AlmacenarCursos;
+import Horario.AlmacenarHorarios;
+import Vistas.Paneles.Matriculas;
 import Vistas.Utilidades.ComboUtil;
 
 /**
@@ -22,7 +22,8 @@ public class ControladorMatriculas implements ActionListener {
     private ArregloMatriculas arregloMatriculas;
     private ArregloEstudiantes arregloEstudiantes;
     private ArregloSalones arregloSalones;
-    private Estudiante estudianteActual;
+    private Estudiante estudianteActual; //alumno consultado
+    private Matricula matriculaActual;
     private String codigoEnEdicion = null;
 
     public ControladorMatriculas(Matriculas vista) {
@@ -35,8 +36,10 @@ public class ControladorMatriculas implements ActionListener {
         this.vista.btnEditar.addActionListener(this);
         this.vista.btnEliminar.addActionListener(this);
 
-        limpiarFormulario();
-        refrescarTabla();
+        // Cada vez que cambia el salón se redibuja su horario
+        this.vista.cboSalon.addActionListener(e -> mostrarHorario());
+
+        limpiarPanel();
     }
 
     public void recargarDatos() {
@@ -47,69 +50,86 @@ public class ControladorMatriculas implements ActionListener {
 
     @Override
     public void actionPerformed(ActionEvent e) {
+        Object origen = e.getSource();
         if (e.getSource() == vista.btnConsultar) {
-            buscarEstudiante();
-        } else if (e.getSource() == vista.btnGuardar) {
+            consultarEstudiante();
+        } else if (origen == vista.btnEditar) {
+            habilitarEdicion();
+        } else if (origen == vista.btnGuardar) {
             guardarMatricula();
-        } else if (e.getSource() == vista.btnEditar) {
-            prepararEdicion();
-        } else if (e.getSource() == vista.btnEliminar) {
+        } else if (origen == vista.btnEliminar) {
             eliminarMatricula();
-        } else if (e.getSource() == vista.btnCancelar) {
-            limpiarFormulario();
-            vista.tblMatriculas.clearSelection();
+        } else if (origen == vista.btnCancelar) {
+            cancelar();
         }
     }
 
-    private void buscarEstudiante() {
+    private void consultarEstudiante() {
         recargarDatos();
         String dni = ComboUtil.valor(vista.cboBuscarEstudiante);
         if (dni.isEmpty()) {
-            estudianteActual = null;
-            actualizarTarjetaEstudiante(null, null);
-            refrescarTabla();
+            limpiarPanel();
+            MensajeMat.Mostrar("Seleccione un estudiante para consultar");
             return;
         }
 
         Estudiante est = arregloEstudiantes.buscarPorDni(dni);
         if (est == null) {
-            estudianteActual = null;
-            actualizarTarjetaEstudiante(null, null);
+            limpiarPanel();
             MensajeMat.Mostrar("No se encontró un estudiante registrado con el DNI " + dni);
             return;
         }
 
         estudianteActual = est;
-        String anioSeleccionado = vista.cbAñoLectivo.getSelectedItem().toString();
-        Matricula matAnio = arregloMatriculas.buscarPorDniAño(dni, anioSeleccionado);
-        actualizarTarjetaEstudiante(est, matAnio);
+        String anio = vista.cbAñoLectivo.getSelectedItem().toString();
+        matriculaActual = arregloMatriculas.buscarPorDniAño(dni, anio);
+        mostrarEstadoAlumno();
+    }
 
-        Matricula[] delAlumno = arregloMatriculas.buscarDni(dni);
-        if (delAlumno.length > 0) {
-            ProcesoMatriculas.mostrarMatriculas(vista.tblMatriculas, delAlumno);
+    // Pinta el panel según si el alumno consultado tiene o no matrícula
+    private void mostrarEstadoAlumno() {
+        if (matriculaActual != null) {
+            vista.cbAñoLectivo.setSelectedItem(matriculaActual.getAñoLectivo());
+            vista.cbGrado.setSelectedItem(matriculaActual.getGrado());
+            ComboUtil.seleccionar(vista.cboSalon, matriculaActual.getCodigoSalon());
+            vista.txtFechaMatricula.setText(matriculaActual.getFechaMatricula());
+            bloquearCampos(true);
+            vista.btnEditar.setEnabled(true);
+            vista.btnEliminar.setEnabled(true);
         } else {
-            MensajeMat.Mostrar("Estudiante encontrado. Aún no tiene matrícula registrada para el año " + anioSeleccionado);
+            vaciarCampos(false);   // conserva el año lectivo consultado
+            bloquearCampos(false);
+            vista.btnEditar.setEnabled(false);
+            vista.btnEliminar.setEnabled(false);
+        }
+        actualizarTarjetaEstudiante(estudianteActual, matriculaActual);
+        mostrarHorario();
+    }
+
+    private void habilitarEdicion() {
+        if (matriculaActual == null) {
+            return;
+        }
+        bloquearCampos(false);
+        vista.btnEditar.setEnabled(false);
+    }
+
+    private void cancelar() {
+        if (estudianteActual == null) {
+            limpiarPanel();
+        } else {
+            mostrarEstadoAlumno();   // descarta los cambios y vuelve a lo guardado
         }
     }
 
     private void guardarMatricula() {
+        if (estudianteActual == null) {
+            MensajeMat.Mostrar("Primero consulte a un estudiante");
+            return;
+        }
         recargarDatos();
 
-        // El DNI se toma siempre del combo, así no se matricula por error al estudiante anterior
-        String dni = ComboUtil.valor(vista.cboBuscarEstudiante);
-
-        if (dni.isEmpty()) {
-            MensajeMat.Mostrar("Seleccione un estudiante antes de matricular");
-            return;
-        }
-
-        Estudiante est = arregloEstudiantes.buscarPorDni(dni);
-        if (est == null) {
-            MensajeMat.Mostrar("El estudiante con DNI " + dni + " no existe en el registro de estudiantes");
-            return;
-        }
-        estudianteActual = est;
-
+        String dni = estudianteActual.getDni();
         String anio = vista.cbAñoLectivo.getSelectedItem().toString().trim();
         String grado = vista.cbGrado.getSelectedItem().toString().trim();
         String codigoSalon = ComboUtil.valor(vista.cboSalon);
@@ -119,7 +139,7 @@ public class ControladorMatriculas implements ActionListener {
             MensajeMat.Mostrar("Seleccione el salón");
             return;
         }
-        if (fecha.isEmpty()) {
+        if (fecha.isEmpty() || fecha.contains(" ")) {   // máscara incompleta
             fecha = LocalDate.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy"));
         }
 
@@ -128,106 +148,87 @@ public class ControladorMatriculas implements ActionListener {
             MensajeMat.Mostrar("No existe un salón registrado con el código " + codigoSalon);
             return;
         }
-        if (!salon.getGrado().equalsIgnoreCase(grado)) {
+        if (!salon.getGrado().trim().equalsIgnoreCase(grado)) {
             MensajeMat.Mostrar("El salón " + codigoSalon + " pertenece a " + salon.getGrado()
                     + ", no coincide con el grado seleccionado (" + grado + ")");
             return;
         }
 
-        Matricula matIgnorada = (codigoEnEdicion != null)
-                ? arregloMatriculas.buscarPorCodigo(codigoEnEdicion)
+        // Al editar, la propia matrícula no cuenta para la capacidad.
+        // Se busca de nuevo porque recargarDatos() creó objetos nuevos.
+        Matricula ignorar = (matriculaActual != null)
+                ? arregloMatriculas.buscarPorCodigo(matriculaActual.getCodigoMatricula())
                 : null;
-        int ocupados = arregloMatriculas.contMatriculadosSalonAño(codigoSalon, anio, matIgnorada);
+        int ocupados = arregloMatriculas.contMatriculadosSalonAño(codigoSalon, anio, ignorar);
         if (ocupados >= salon.getCapacidad()) {
             MensajeMat.Mostrar("El salón " + codigoSalon + " alcanzó su capacidad máxima ("
                     + salon.getCapacidad() + ") para el año " + anio);
             return;
         }
 
-        if (codigoEnEdicion == null) {
+        // Punto 5: aviso si el salón no tiene horarios registrados
+        if (AlmacenarHorarios.Recuperar().buscarPorSalon(codigoSalon).isEmpty()) {
+            int resp = MensajeMat.Preguntar("Salón sin horario",
+                    "El salón " + codigoSalon + " no tiene horarios registrados.\n"
+                    + "¿Desea guardar la matrícula de todos modos?");
+            if (resp != 0) {
+                return;
+            }
+        }
+
+        if (matriculaActual == null) {
+            // ---- REGISTRAR NUEVA ----
             if (arregloMatriculas.buscarPorDniAño(dni, anio) != null) {
                 MensajeMat.Mostrar("El estudiante ya cuenta con matrícula registrada en el año " + anio);
                 return;
             }
             String nuevoCodigo = ProcesoMatriculas.generarCodigo(arregloMatriculas, anio);
-            Matricula nueva = new Matricula(
-                    nuevoCodigo, dni, anio, grado, salon.getCodigo(), fecha, "MATRICULADO");
+            Matricula nueva = new Matricula(nuevoCodigo, dni, anio, grado, codigoSalon, fecha, "MATRICULADO");
             if (!arregloMatriculas.agregar(nueva)) {
                 MensajeMat.Mostrar("No se pudo registrar la matrícula");
                 return;
             }
+            matriculaActual = nueva;
             MensajeMat.Mostrar("Matrícula registrada con código " + nuevoCodigo);
         } else {
-            Matricula actualizada = new Matricula(
-                    codigoEnEdicion, dni, anio, grado, salon.getCodigo(), fecha, "MATRICULADO");
-            if (!arregloMatriculas.actualizar(codigoEnEdicion, actualizada)) {
+            // ---- ACTUALIZAR EXISTENTE ----
+            String codigo = matriculaActual.getCodigoMatricula();
+            Matricula actualizada = new Matricula(codigo, dni, anio, grado, codigoSalon, fecha,
+                    matriculaActual.getEstado());
+            if (!arregloMatriculas.actualizar(codigo, actualizada)) {
                 MensajeMat.Mostrar("No se pudo actualizar la matrícula (verifique duplicidad por año lectivo)");
                 return;
             }
-            MensajeMat.Mostrar("Matrícula " + codigoEnEdicion + " actualizada");
+            matriculaActual = actualizada;
+            MensajeMat.Mostrar("Matrícula " + codigo + " actualizada");
         }
 
         AlmacenarMatriculas.Guardar(arregloMatriculas);
-        actualizarTarjetaEstudiante(est, arregloMatriculas.buscarPorDniAño(dni, anio));
-        limpiarFormulario();
-        refrescarTabla();
-    }
-
-    private void prepararEdicion() {
-        int fila = vista.tblMatriculas.getSelectedRow();
-        if (fila == -1) {
-            MensajeMat.Mostrar("Seleccione una matrícula de la tabla para editar");
-            return;
-        }
-        String codigo = vista.tblMatriculas.getValueAt(fila, 1).toString();
-        Matricula mat = arregloMatriculas.buscarPorCodigo(codigo);
-        if (mat == null) {
-            MensajeMat.Mostrar("No se encontró la matrícula seleccionada");
-            return;
-        }
-
-        codigoEnEdicion = mat.getCodigoMatricula();
-        estudianteActual = arregloEstudiantes.buscarPorDni(mat.getDniEstudiante());
-        ComboUtil.seleccionar(vista.cboBuscarEstudiante, mat.getDniEstudiante());
-        vista.cbAñoLectivo.setSelectedItem(mat.getAñoLectivo());
-        vista.cbGrado.setSelectedItem(mat.getGrado());
-        ComboUtil.seleccionar(vista.cboSalon, mat.getCodigoSalon());
-        vista.txtFechaMatricula.setText(mat.getFechaMatricula());
-        actualizarTarjetaEstudiante(estudianteActual, mat);
+        mostrarEstadoAlumno();   // vuelve a bloquear los campos
     }
 
     private void eliminarMatricula() {
-        int fila = vista.tblMatriculas.getSelectedRow();
-        String codigo = null;
-
-        if (fila != -1) {
-            codigo = vista.tblMatriculas.getValueAt(fila, 1).toString();
-        } else if (codigoEnEdicion != null) {
-            codigo = codigoEnEdicion;
+        if (matriculaActual == null) {
+            MensajeMat.Mostrar("El estudiante no tiene una matrícula para eliminar");
+            return;
         }
-
-        if (codigo == null) {
-            MensajeMat.Mostrar("Seleccione una matrícula de la tabla para eliminar");
+        String codigo = matriculaActual.getCodigoMatricula();
+        int resp = MensajeMat.Preguntar("Confirmar eliminación",
+                "¿Desea eliminar la matrícula " + codigo + " de "
+                + ProcesoMatriculas.nombreCompletoEstudiante(estudianteActual) + "?");
+        if (resp != 0) {
             return;
         }
 
-        int resp = MensajeMat.Preguntar(
-                "Confirmar eliminación",
-                "Desea eliminar la matrícula " + codigo + "?");
-        if (resp == 0) {
-            if (arregloMatriculas.eliminar(codigo)) {
-                AlmacenarMatriculas.Guardar(arregloMatriculas);
-                MensajeMat.Mostrar("Matrícula eliminada");
-                limpiarFormulario();
-                refrescarTabla();
-                if (estudianteActual != null) {
-                    Matricula vigente = arregloMatriculas.buscarPorDniAño(
-                            estudianteActual.getDni(),
-                            vista.cbAñoLectivo.getSelectedItem().toString());
-                    actualizarTarjetaEstudiante(estudianteActual, vigente);
-                }
-            }
+        recargarDatos();
+        if (!arregloMatriculas.eliminar(codigo)) {
+            MensajeMat.Mostrar("No se pudo eliminar la matrícula " + codigo);
+            return;
         }
+        AlmacenarMatriculas.Guardar(arregloMatriculas);
+        matriculaActual = null;
+        MensajeMat.Mostrar("Matrícula eliminada");
+        mostrarEstadoAlumno();   // campos vacíos y editables
     }
 
     private void actualizarTarjetaEstudiante(Estudiante est, Matricula mat) {
@@ -255,20 +256,44 @@ public class ControladorMatriculas implements ActionListener {
         }
     }
 
-    private void limpiarFormulario() {
-        codigoEnEdicion = null;
-        if (vista.cbAñoLectivo.getItemCount() > 0) {
+    private void mostrarHorario() {
+        String codigoSalon = ComboUtil.valor(vista.cboSalon);
+        ProcesoMatriculas.mostrarHorarioSalon(
+                vista.tblHorario,
+                AlmacenarHorarios.Recuperar().buscarPorSalon(codigoSalon),
+                AlmacenarCursos.Recuperar());
+    }
+
+    private void bloquearCampos(boolean bloquear) {
+        vista.cbAñoLectivo.setEnabled(!bloquear);
+        vista.cbGrado.setEnabled(!bloquear);
+        vista.cboSalon.setEnabled(!bloquear);
+        vista.txtFechaMatricula.setEnabled(!bloquear);
+        vista.btnGuardar.setEnabled(!bloquear);
+    }
+
+    private void vaciarCampos(boolean reiniciarAnio) {
+        if (reiniciarAnio && vista.cbAñoLectivo.getItemCount() > 0) {
             vista.cbAñoLectivo.setSelectedIndex(0);
         }
         if (vista.cbGrado.getItemCount() > 0) {
             vista.cbGrado.setSelectedIndex(0);
         }
-        vista.cboSalon.setSelectedIndex(0);
+        if (vista.cboSalon.getItemCount() > 0) {
+            vista.cboSalon.setSelectedIndex(0);
+        }
         vista.txtFechaMatricula.setText(LocalDate.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy")));
     }
 
-    private void refrescarTabla() {
-        ProcesoMatriculas.mostrarMatriculas(
-                vista.tblMatriculas, arregloMatriculas.obtenerTodos());
+    // Estado inicial: ningún alumno consultado
+    private void limpiarPanel() {
+        estudianteActual = null;
+        matriculaActual = null;
+        vaciarCampos(true);
+        bloquearCampos(false);
+        vista.btnEditar.setEnabled(false);
+        vista.btnEliminar.setEnabled(false);
+        actualizarTarjetaEstudiante(null, null);
+        mostrarHorario();
     }
 }

@@ -127,6 +127,22 @@ public class ListaHorario implements Serializable {
         }
     }
 
+    // Devuelve todos los horarios registrados para un salón
+    public List<Horario> buscarPorSalon(String codigoSalon) {
+        List<Horario> resultado = new ArrayList<>();
+        if (codigoSalon == null || codigoSalon.trim().isEmpty()) {
+            return resultado;
+        }
+        Nodo aux = ini;
+        while (aux != null) {
+            if (codigoSalon.trim().equalsIgnoreCase(aux.hor.getCodigoSalon())) {
+                resultado.add(aux.hor);
+            }
+            aux = aux.sig;
+        }
+        return resultado;
+    }
+
     public List<Horario> ObtenerTodos() {
         List<Horario> todos = new ArrayList<>();
         Nodo aux = ini;

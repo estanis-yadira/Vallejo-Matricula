@@ -29,6 +29,9 @@ public class ControladorHorarios implements ActionListener {
         vista.btnCancelar.addActionListener(this);
         vista.btnEditar.addActionListener(this);
 
+        // Al cambiar el curso, se muestra su docente
+        vista.cboCurso.addActionListener(e -> ProcesosparaHorarios.MostrarDocenteDelCurso(vista));
+
         ProcesosparaHorarios.LimpiarEntradas(vista);
         lista.MostrarLista(vista.tblHorario, lista);
         cargarBuscador();

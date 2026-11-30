@@ -8,6 +8,8 @@ import java.util.Calendar;
 import java.util.Date;
 import javax.swing.JSpinner;
 import Vistas.Utilidades.ComboUtil;
+import Cursos.AlmacenarCursos;
+import Cursos.Curso;
 
 public class ProcesosparaHorarios {
 
@@ -22,19 +24,43 @@ public class ProcesosparaHorarios {
         h.spHoraFin.setValue(horaADate(8, 0));
     }
 
+    // Muestra en el combo (bloqueado) el docente que dicta el curso elegido
+    public static void MostrarDocenteDelCurso(Horarios h) {
+        String codigoCurso = ComboUtil.valor(h.cboCurso);
+        Curso curso = AlmacenarCursos.Recuperar().buscarPorCodigo(codigoCurso);
+        String dni = (curso != null && curso.getDniDocente() != null) ? curso.getDniDocente() : "";
+        ComboUtil.seleccionar(h.cboDocente, dni);   // "" deja el texto "Docente del curso"
+    }
+
     public static Horario LeerHorario(Horarios h) {
-        String dni = ComboUtil.valor(h.cboDocente);
         String salon = ComboUtil.valor(h.cboSalon);
         String curso = ComboUtil.valor(h.cboCurso);
 
-        if (dni.isEmpty()) {
-            throw new IllegalArgumentException("Seleccione el docente a cargo");
-        }
         if (salon.isEmpty()) {
             throw new IllegalArgumentException("Seleccione el salón");
         }
         if (curso.isEmpty()) {
             throw new IllegalArgumentException("Seleccione el curso");
+        }
+
+        // El curso debe existir
+        Curso c = AlmacenarCursos.Recuperar().buscarPorCodigo(curso);
+        if (c == null) {
+            throw new IllegalArgumentException("El curso " + curso + " ya no existe");
+        }
+
+        // El curso debe ser del grado seleccionado
+        String grado = h.cboGrado.getSelectedItem().toString();
+        if (c.getGrado() == null || !c.getGrado().trim().equalsIgnoreCase(grado.trim())) {
+            throw new IllegalArgumentException("El curso " + c.getNombre() + " es de "
+                    + c.getGrado() + ", no de " + grado.trim());
+        }
+
+        // El docente se toma del curso, no del combo
+        String dni = (c.getDniDocente() == null) ? "" : c.getDniDocente().trim();
+        if (dni.isEmpty()) {
+            throw new IllegalArgumentException("El curso " + c.getNombre()
+                    + " no tiene docente asignado. Asígnelo en el panel Cursos");
         }
 
         LocalTime inicio = leerHora(h.spHoraInicio);
@@ -57,11 +83,11 @@ public class ProcesosparaHorarios {
 
     public static void MostrarHorario(Horarios h, Horario hor) {
         h.cboAnio.setSelectedItem(hor.getAnio());
-        h.cboGrado.setSelectedItem(hor.getGrado());
+        h.cboGrado.setSelectedItem(hor.getGrado());   // primero el grado: recarga sus cursos
         h.cboDia.setSelectedItem(hor.getDia());
-        ComboUtil.seleccionar(h.cboDocente, hor.getDniDocente());
         ComboUtil.seleccionar(h.cboSalon, hor.getCodigoSalon());
         ComboUtil.seleccionar(h.cboCurso, hor.getCodigoCurso());
+        MostrarDocenteDelCurso(h);
         LocalTime i = LocalTime.parse(hor.getHoraInicio());
         LocalTime f = LocalTime.parse(hor.getHoraFin());
         h.spHoraInicio.setValue(horaADate(i.getHour(), i.getMinute()));
