@@ -6,6 +6,9 @@ package Vistas;
  */
 public class Login extends javax.swing.JFrame {
     private boolean visible = false;
+    // Credenciales válidas del sistema
+    private static final String USUARIO_VALIDO = "admin";
+    private static final String CONTRASENA_VALIDA = "admin123";
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Login.class.getName());
 
     /**
@@ -211,10 +214,17 @@ public class Login extends javax.swing.JFrame {
                 javax.swing.JOptionPane.WARNING_MESSAGE);
             return;
         }
+   if (!USUARIO_VALIDO.equals(nombreUsuario) || !CONTRASENA_VALIDA.equals(contrasena)) {
+    javax.swing.JOptionPane.showMessageDialog(this,
+        "Usuario o contraseña incorrectos.", "Acceso denegado",
+        javax.swing.JOptionPane.ERROR_MESSAGE);
+    txtContrasena.setText("");
+    txtContrasena.requestFocus();
+    return;
+}
 
-        //FALTA validación de usuario y contraseña
-        String usuario = txtUsuario.getText().trim();
-        VentanaPrincipal principal = new VentanaPrincipal(usuario);
+String usuario = nombreUsuario;
+VentanaPrincipal principal = new VentanaPrincipal(usuario);
         principal.setVisible(true);
         principal.setLocationRelativeTo(null);
         principal.setTitle("Sistema de matrículas - VallejoMatricula");
@@ -235,7 +245,7 @@ public class Login extends javax.swing.JFrame {
     }//GEN-LAST:event_btnVerContrasenaActionPerformed
 
     private void txtContrasenaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtContrasenaActionPerformed
-        // TODO add your handling code here:
+        btnIngresarActionPerformed(evt);
     }//GEN-LAST:event_txtContrasenaActionPerformed
 
     /**
