@@ -1,10 +1,15 @@
 
 package Controlador;
 
+import Persistencia.AlmacenarMatriculas;
+import Persistencia.AlmacenarEstudiantes;
+import Procesos.ExportarReportes;
+import Procesos.MensajeMat;
+import Procesos.ProcesoMatriculas;
+import Arreglos.ArregloMatriculas;
+import Arreglos.ArregloEstudiantes;
 import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
-import Modelo.*;
-import Estudiantes.*;
 import Vistas.Paneles.*;
 import Vistas.Utilidades.ComboUtil;
 

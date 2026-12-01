@@ -1,7 +1,7 @@
 package Vistas;
 
-import Docente.ControladorDocentes;
-import Horario.ControladorHorarios;
+import Controlador.ControladorDocentes;
+import Controlador.ControladorHorarios;
 import Vistas.Paneles.Dashboard;
 import Vistas.Paneles.Estudiantes;
 import java.awt.CardLayout;

@@ -1,14 +1,22 @@
 package Controlador;
 
+import Persistencia.AlmacenarSalones;
+import Persistencia.AlmacenarMatriculas;
+import Persistencia.AlmacenarEstudiantes;
+import Procesos.MensajeMat;
+import Procesos.ProcesoMatriculas;
+import Entidades.Matricula;
+import Entidades.Salon;
+import Entidades.Estudiante;
+import Arreglos.ArregloMatriculas;
+import Arreglos.ArregloSalones;
+import Arreglos.ArregloEstudiantes;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
-import Modelo.*;
-import Estudiantes.*;
-import Salon.*;
-import Cursos.AlmacenarCursos;
-import Horario.AlmacenarHorarios;
+import Persistencia.AlmacenarCursos;
+import Persistencia.AlmacenarHorarios;
 import Vistas.Paneles.Matriculas;
 import Vistas.Utilidades.ComboUtil;
 

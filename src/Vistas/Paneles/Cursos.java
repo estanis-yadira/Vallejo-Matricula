@@ -3,9 +3,9 @@ package Vistas.Paneles;
 import Vistas.Utilidades.EstiloTabla;
 import Vistas.Utilidades.ComboUtil;
 import Vistas.Utilidades.Catalogos;
-import Cursos.Curso;
-import Cursos.ArregloCursos;
-import Cursos.AlmacenarCursos;
+import Entidades.Curso;
+import Arreglos.ArregloCursos;
+import Persistencia.AlmacenarCursos;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 

@@ -2,18 +2,18 @@ package Vistas.Utilidades;
 
 import java.util.ArrayList;
 import java.util.List;
-import Cursos.Curso;
-import Cursos.AlmacenarCursos;
-import Docente.AlmacenarDocentes;
-import Docente.Docente;
-import Docente.ListaDocente;
-import Docente.Nodo;
-import Horario.AlmacenarHorarios;
-import Horario.Horario;
-import Salon.AlmacenarSalones;
-import Salon.Salon;
-import Estudiantes.AlmacenarEstudiantes;
-import Estudiantes.Estudiante;
+import Entidades.Curso;
+import Persistencia.AlmacenarCursos;
+import Persistencia.AlmacenarDocentes;
+import Entidades.Docente;
+import ListasEnlazadas.docentes.ListaDocente;
+import ListasEnlazadas.docentes.Nodo;
+import Persistencia.AlmacenarHorarios;
+import Entidades.Horario;
+import Persistencia.AlmacenarSalones;
+import Entidades.Salon;
+import Persistencia.AlmacenarEstudiantes;
+import Entidades.Estudiante;
 
 public class Catalogos {
 

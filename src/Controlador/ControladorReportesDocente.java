@@ -1,13 +1,13 @@
 package Controlador;
 
-import Cursos.AlmacenarCursos;
-import Cursos.ArregloCursos;
-import Cursos.Curso;
-import Docente.AlmacenarDocentes;
-import Docente.Docente;
-import Horario.AlmacenarHorarios;
-import Horario.Horario;
-import Modelo.MensajeMat;
+import Persistencia.AlmacenarCursos;
+import Arreglos.ArregloCursos;
+import Entidades.Curso;
+import Persistencia.AlmacenarDocentes;
+import Entidades.Docente;
+import Persistencia.AlmacenarHorarios;
+import Entidades.Horario;
+import Procesos.MensajeMat;
 import Vistas.Paneles.ReportesDocentes;
 import Vistas.Utilidades.Catalogos;
 import Vistas.Utilidades.ComboUtil;

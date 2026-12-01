@@ -1,12 +1,12 @@
 package Vistas.Paneles;
 
-import Estudiantes.Estudiante;
-import Estudiantes.ArregloEstudiantes;
+import Entidades.Estudiante;
+import Arreglos.ArregloEstudiantes;
 import Vistas.Utilidades.EstiloTabla;
 
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
-import Estudiantes.AlmacenarEstudiantes;
+import Persistencia.AlmacenarEstudiantes;
 import Vistas.Utilidades.Catalogos;
 import Vistas.Utilidades.ComboUtil;
 

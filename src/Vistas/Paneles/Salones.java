@@ -1,9 +1,9 @@
 package Vistas.Paneles;
 
 import Vistas.Utilidades.EstiloTabla;
-import Salon.Salon;
-import Salon.ArregloSalones;
-import Salon.AlmacenarSalones;
+import Entidades.Salon;
+import Arreglos.ArregloSalones;
+import Persistencia.AlmacenarSalones;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 import Vistas.Utilidades.Catalogos;

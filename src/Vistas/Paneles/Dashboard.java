@@ -1,12 +1,14 @@
 package Vistas.Paneles;
 
+import ListasEnlazadas.docentes.Nodo;
+import ListasEnlazadas.docentes.ListaDocente;
+import Persistencia.AlmacenarSalones;
+import Persistencia.AlmacenarDocentes;
 import Vistas.Utilidades.EstiloTabla;
-import Estudiantes.AlmacenarEstudiantes;
-import Modelo.AlmacenarMatriculas;
-import Modelo.ProcesoMatriculas;
+import Persistencia.AlmacenarEstudiantes;
+import Persistencia.AlmacenarMatriculas;
+import Procesos.ProcesoMatriculas;
 import Vistas.Utilidades.ComboUtil;
-import Docente.*;
-import Salon.*;
 
 /**
  *
