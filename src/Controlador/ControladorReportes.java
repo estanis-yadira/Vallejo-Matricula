@@ -45,10 +45,9 @@ public class ControladorReportes implements ActionListener {
         } else if (e.getSource() == vista.btnExportarPdf) {
             System.out.println("Clic en PDF");
             ExportarReportes.exportarAPdf(
-                    vista, vista.tblReportes, "Reporte de Estudiantes Matriculados");
+                    vista, vista.tblReportes, "Reporte de Estudiantes Matriculados", "Reporte_Matriculas");
         } else if (e.getSource() == vista.btnExportarExcel) {
-            System.out.println("Clic en Excel");
-            ExportarReportes.exportarAExcel(vista, vista.tblReportes);
+            ExportarReportes.exportarAExcel(vista, vista.tblReportes, "Reporte_Matriculas");
         }
     }
 

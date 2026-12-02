@@ -10,6 +10,8 @@ import Entidades.Horario;
 import Procesos.MensajeMat;
 import Vistas.Paneles.ReportesDocentes;
 import Vistas.Utilidades.Catalogos;
+import Vistas.Paneles.*;
+import Procesos.*;
 import Vistas.Utilidades.ComboUtil;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -30,7 +32,8 @@ public class ControladorReportesDocente implements ActionListener {
     public ControladorReportesDocente(ReportesDocentes vista) {
         this.vista = vista;
         this.vista.btnConsulta.addActionListener(this);
-
+        this.vista.btnPdf.addActionListener(this);
+        this.vista.btnExcel.addActionListener(this);
         // Llena el combo y el reporte ahora, y cada vez que se muestra el panel
         ComboUtil.alMostrar(vista, () -> {
             ComboUtil.cargar(vista.cbDocente, Catalogos.docentes(), "Todos los docentes");
@@ -42,6 +45,11 @@ public class ControladorReportesDocente implements ActionListener {
     public void actionPerformed(ActionEvent e) {
         if (e.getSource() == vista.btnConsulta) {
             cargarReporte(true);
+            } else if (e.getSource() == vista.btnPdf) {
+                ExportarReportes.exportarAPdf(
+                    vista, vista.tblCursos, "Reporte de Cursos por Docente", "Reporte_Cursos_Docente");
+        } else if (e.getSource() == vista.btnExcel) {
+            ExportarReportes.exportarAExcel(vista, vista.tblCursos, "Reporte_Cursos_Docente");
         }
     }
 
@@ -87,7 +95,6 @@ public class ControladorReportesDocente implements ActionListener {
                 });
             }
         }
-
         if (n == 0 && avisarSiVacio) {
             MensajeMat.Mostrar("No se encontraron cursos para el docente y año seleccionados");
         }

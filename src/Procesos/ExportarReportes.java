@@ -1,7 +1,5 @@
-
 package Procesos;
 
-import Procesos.MensajeMat;
 import java.awt.Component;
 import java.io.BufferedOutputStream;
 import java.io.File;
@@ -14,23 +12,30 @@ import java.util.ArrayList;
 import java.util.List;
 import javax.swing.JFileChooser;
 import javax.swing.JTable;
-import javax.swing.table.TableModel;
 import javax.swing.filechooser.FileNameExtensionFilter;
+import javax.swing.table.TableModel;
 
 /**
  *
  * @author milag
  */
 public class ExportarReportes {
+
     public static void exportarAExcel(Component padre, JTable tabla) {
+        exportarAExcel(padre, tabla, "Reporte_Matriculas");
+    }
+
+    public static void exportarAExcel(Component padre, JTable tabla, String nombreArchivoBase) {
         if (tabla == null || tabla.getRowCount() == 0) {
             MensajeMat.Mostrar("No hay datos en el reporte para exportar");
             return;
         }
 
+        String baseLimpio = sanitizarNombreArchivo(nombreArchivoBase, "Reporte");
+
         JFileChooser chooser = new JFileChooser();
         chooser.setDialogTitle("Guardar reporte en Excel");
-        chooser.setSelectedFile(new File("Reporte_Matriculas.csv"));
+        chooser.setSelectedFile(new File(baseLimpio + ".csv"));
         chooser.setFileFilter(new FileNameExtensionFilter("Archivos CSV para Excel (*.csv)", "csv"));
 
         if (chooser.showSaveDialog(padre) != JFileChooser.APPROVE_OPTION) {
@@ -49,7 +54,9 @@ public class ExportarReportes {
 
             StringBuilder cabecera = new StringBuilder();
             for (int c = 0; c < modelo.getColumnCount(); c++) {
-                if (c > 0) cabecera.append(";");
+                if (c > 0) {
+                    cabecera.append(";");
+                }
                 cabecera.append(escaparCsv(modelo.getColumnName(c)));
             }
             pw.println(cabecera.toString());
@@ -57,7 +64,9 @@ public class ExportarReportes {
             for (int r = 0; r < modelo.getRowCount(); r++) {
                 StringBuilder fila = new StringBuilder();
                 for (int c = 0; c < modelo.getColumnCount(); c++) {
-                    if (c > 0) fila.append(";");
+                    if (c > 0) {
+                        fila.append(";");
+                    }
                     Object val = modelo.getValueAt(r, c);
                     fila.append(escaparCsv(val != null ? val.toString() : ""));
                 }
@@ -71,14 +80,26 @@ public class ExportarReportes {
     }
 
     public static void exportarAPdf(Component padre, JTable tabla, String tituloReporte) {
+        String baseDesdeTitulo = (tituloReporte != null && !tituloReporte.trim().isEmpty())
+                ? tituloReporte.trim().replaceAll("\\s+", "_")
+                : "Reporte_Matriculas";
+        exportarAPdf(padre, tabla, tituloReporte, baseDesdeTitulo);
+    }
+
+    public static void exportarAPdf(Component padre, JTable tabla, String tituloReporte, String nombreArchivoBase) {
         if (tabla == null || tabla.getRowCount() == 0) {
             MensajeMat.Mostrar("No hay datos en el reporte para exportar");
             return;
         }
 
+        String tituloFinal = (tituloReporte != null && !tituloReporte.trim().isEmpty())
+                ? tituloReporte.trim()
+                : "Reporte";
+        String baseLimpio = sanitizarNombreArchivo(nombreArchivoBase, "Reporte");
+
         JFileChooser chooser = new JFileChooser();
         chooser.setDialogTitle("Guardar reporte en PDF");
-        chooser.setSelectedFile(new File("Reporte_Matriculas.pdf"));
+        chooser.setSelectedFile(new File(baseLimpio + ".pdf"));
         chooser.setFileFilter(new FileNameExtensionFilter("Documentos PDF (*.pdf)", "pdf"));
 
         if (chooser.showSaveDialog(padre) != JFileChooser.APPROVE_OPTION) {
@@ -92,12 +113,14 @@ public class ExportarReportes {
 
         TableModel modelo = tabla.getModel();
         List<String> lineas = new ArrayList<>();
-        lineas.add(tituloReporte);
+        lineas.add(tituloFinal);
         lineas.add("----------------------------------------------------------------------------------------------------");
 
         StringBuilder cols = new StringBuilder();
         for (int c = 0; c < modelo.getColumnCount(); c++) {
-            if (c > 0) cols.append(" | ");
+            if (c > 0) {
+                cols.append(" | ");
+            }
             cols.append(modelo.getColumnName(c));
         }
         lineas.add(cols.toString());
@@ -106,7 +129,9 @@ public class ExportarReportes {
         for (int r = 0; r < modelo.getRowCount(); r++) {
             StringBuilder fila = new StringBuilder();
             for (int c = 0; c < modelo.getColumnCount(); c++) {
-                if (c > 0) fila.append(" | ");
+                if (c > 0) {
+                    fila.append(" | ");
+                }
                 Object val = modelo.getValueAt(r, c);
                 fila.append(val != null ? val.toString() : "");
             }
@@ -122,6 +147,16 @@ public class ExportarReportes {
         } catch (IOException ex) {
             MensajeMat.Mostrar("Error al exportar a PDF: " + ex.getMessage());
         }
+    }
+
+    private static String sanitizarNombreArchivo(String nombre, String respaldo) {
+        if (nombre == null || nombre.trim().isEmpty()) {
+            return respaldo;
+        }
+        String sinAcentos = java.text.Normalizer.normalize(nombre.trim(), java.text.Normalizer.Form.NFD)
+                .replaceAll("\\p{M}", "");
+        String limpio = sinAcentos.replaceAll("[\\\\/:*?\"<>|]+", "_").replaceAll("\\s+", "_");
+        return limpio.isEmpty() ? respaldo : limpio;
     }
 
     private static String escaparCsv(String texto) {

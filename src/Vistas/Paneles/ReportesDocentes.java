@@ -41,8 +41,8 @@ public class ReportesDocentes extends javax.swing.JPanel {
         jPanel2 = new javax.swing.JPanel();
         jScrollPane2 = new javax.swing.JScrollPane();
         tblCursos = new javax.swing.JTable();
-        btnExportarExcel = new javax.swing.JButton();
-        btnExportarPDF = new javax.swing.JButton();
+        btnExcel = new javax.swing.JButton();
+        btnPdf = new javax.swing.JButton();
 
         setBackground(new java.awt.Color(244, 247, 249));
         setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -64,7 +64,6 @@ public class ReportesDocentes extends javax.swing.JPanel {
         jLabel4.setForeground(new java.awt.Color(103, 115, 124));
         jLabel4.setText("Docente:");
 
-        cbDocente.setBackground(new java.awt.Color(255, 255, 255));
         cbDocente.setFont(new java.awt.Font("Segoe UI Emoji", 0, 12)); // NOI18N
         cbDocente.setForeground(new java.awt.Color(51, 51, 51));
 
@@ -72,7 +71,6 @@ public class ReportesDocentes extends javax.swing.JPanel {
         jLabel3.setForeground(new java.awt.Color(103, 115, 124));
         jLabel3.setText("Año lectivo:");
 
-        cbAñoLectivo.setBackground(new java.awt.Color(255, 255, 255));
         cbAñoLectivo.setFont(new java.awt.Font("Segoe UI Emoji", 0, 12)); // NOI18N
         cbAñoLectivo.setForeground(new java.awt.Color(51, 51, 51));
         cbAñoLectivo.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "2026", "2025" }));
@@ -138,15 +136,13 @@ public class ReportesDocentes extends javax.swing.JPanel {
         tblCursos.setGridColor(new java.awt.Color(238, 243, 245));
         jScrollPane2.setViewportView(tblCursos);
 
-        btnExportarExcel.setBackground(new java.awt.Color(255, 255, 255));
-        btnExportarExcel.setFont(new java.awt.Font("Segoe UI Emoji", 0, 12)); // NOI18N
-        btnExportarExcel.setForeground(new java.awt.Color(50, 52, 62));
-        btnExportarExcel.setText("Exportar a Excel");
+        btnExcel.setFont(new java.awt.Font("Segoe UI Emoji", 0, 12)); // NOI18N
+        btnExcel.setForeground(new java.awt.Color(50, 52, 62));
+        btnExcel.setText("Exportar a Excel");
 
-        btnExportarPDF.setBackground(new java.awt.Color(255, 255, 255));
-        btnExportarPDF.setFont(new java.awt.Font("Segoe UI Emoji", 0, 12)); // NOI18N
-        btnExportarPDF.setForeground(new java.awt.Color(50, 52, 62));
-        btnExportarPDF.setText("Exportar a PDF");
+        btnPdf.setFont(new java.awt.Font("Segoe UI Emoji", 0, 12)); // NOI18N
+        btnPdf.setForeground(new java.awt.Color(50, 52, 62));
+        btnPdf.setText("Exportar a PDF");
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
@@ -157,9 +153,9 @@ public class ReportesDocentes extends javax.swing.JPanel {
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 777, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addComponent(btnExportarPDF)
+                        .addComponent(btnPdf)
                         .addGap(18, 18, 18)
-                        .addComponent(btnExportarExcel)))
+                        .addComponent(btnExcel)))
                 .addContainerGap(13, Short.MAX_VALUE))
         );
         jPanel2Layout.setVerticalGroup(
@@ -169,8 +165,8 @@ public class ReportesDocentes extends javax.swing.JPanel {
                 .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 320, Short.MAX_VALUE)
                 .addGap(18, 18, 18)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(btnExportarExcel, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnExportarPDF, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(btnExcel, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnPdf, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(17, 17, 17))
         );
 
@@ -180,8 +176,8 @@ public class ReportesDocentes extends javax.swing.JPanel {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     public javax.swing.JButton btnConsulta;
-    private javax.swing.JButton btnExportarExcel;
-    private javax.swing.JButton btnExportarPDF;
+    public javax.swing.JButton btnExcel;
+    public javax.swing.JButton btnPdf;
     public javax.swing.JComboBox<String> cbAñoLectivo;
     public javax.swing.JComboBox<String> cbDocente;
     private javax.swing.JLabel jLabel1;
