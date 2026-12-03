@@ -111,14 +111,11 @@ public class ProcesoMatriculas {
             }
         };
         tabla.setModel(modelo);
-
-        // 1) Franjas horarias distintas, ordenadas ("07:00 - 08:00", "08:00 - 09:00", ...)
         TreeSet<String> franjas = new TreeSet<>();
         for (Horario h : horarios) {
             franjas.add(h.getHoraInicio() + " - " + h.getHoraFin());
         }
 
-        // 2) Una fila por franja; en cada día se coloca el nombre del curso
         for (String franja : franjas) {
             Object[] fila = new Object[titulos.length];
             fila[0] = franja;
