@@ -155,6 +155,14 @@ public class Cursos extends javax.swing.JPanel {
         }
     }
 
+    private void habilitarEdicion(boolean habilitar) {
+    jTextField5.setEditable(habilitar); // Nombre del curso
+    jComboBox3.setEnabled(habilitar);   // Grado
+    jSpinner1.setEnabled(habilitar);    // Horas semanales
+    cmbDocente.setEnabled(habilitar);   // Docente asignado
+    jButton5.setEnabled(habilitar);     // Guardar
+}
+    
     private void consultarCurso() {
         String codigo = ComboUtil.valor(cmbBuscarCurso);
 
@@ -173,22 +181,24 @@ public class Cursos extends javax.swing.JPanel {
             return;
         }
 
-        cargarFormulario(curso);
+codigoOriginal = curso.getCodigo();
+tblEstudiantes.clearSelection();
+cargarFormulario(curso);
+habilitarEdicion(false);
 
         JOptionPane.showMessageDialog(this,
                 "Curso encontrado correctamente.");
     }
 
-    private void editarCurso() {
-        int fila = tblEstudiantes.getSelectedRow();
+private void editarCurso() {
+    int fila = tblEstudiantes.getSelectedRow();
 
-        if (fila == -1) {
-            JOptionPane.showMessageDialog(this,
-                    "Seleccione un curso de la tabla para editar.");
-            return;
-        }
+    // Si seleccionaste una fila, abre el curso de esa fila.
+    if (fila != -1) {
+        int filaModelo = tblEstudiantes.convertRowIndexToModel(fila);
+        String codigo = tblEstudiantes.getModel()
+                .getValueAt(filaModelo, 1).toString();
 
-        String codigo = tblEstudiantes.getValueAt(fila, 1).toString();
         Curso curso = arregloCursos.buscarPorCodigo(codigo);
 
         if (curso == null) {
@@ -199,10 +209,19 @@ public class Cursos extends javax.swing.JPanel {
 
         codigoOriginal = curso.getCodigo();
         cargarFormulario(curso);
-
-        JOptionPane.showMessageDialog(this,
-                "Modifique los datos y pulse Guardar para actualizar el curso.");
+        tblEstudiantes.clearSelection();
     }
+
+    // Sin una fila seleccionada, usa el curso que consultaste.
+    if (codigoOriginal == null) {
+        JOptionPane.showMessageDialog(this,
+                "Consulte un curso o seleccione una fila de la tabla.");
+        return;
+    }
+
+    habilitarEdicion(true);
+    jTextField5.requestFocusInWindow();
+}
 
 
     private void eliminarCurso() {
@@ -251,13 +270,17 @@ public class Cursos extends javax.swing.JPanel {
         ComboUtil.seleccionar(cmbDocente, curso.getDniDocente());
     }
 
-    private void limpiarFormulario() {
-        jTextField5.setText("");
-        jComboBox3.setSelectedIndex(0);
-        jSpinner1.setValue(0);
-        cmbDocente.setSelectedIndex(0);
-        cmbBuscarCurso.setSelectedIndex(0);
-    }
+private void limpiarFormulario() {
+    jTextField5.setText("");
+    jComboBox3.setSelectedIndex(0);
+    jSpinner1.setValue(0);
+    cmbDocente.setSelectedIndex(0);
+    cmbBuscarCurso.setSelectedIndex(0);
+
+    codigoOriginal = null;
+    tblEstudiantes.clearSelection();
+    habilitarEdicion(true);
+}
 
     private void cancelarOperacion() {
         limpiarFormulario();

@@ -424,6 +424,15 @@ public class Salones extends javax.swing.JPanel {
         return codigo;
     }
 
+    private void habilitarEdicion(boolean habilitar) {
+    jComboBox1.setEnabled(habilitar);    // Grado
+    jTextField2.setEditable(habilitar);  // Sección
+    jSpinner1.setEnabled(habilitar);     // Capacidad
+    jTextField4.setEditable(habilitar);  // Aula o piso
+    jComboBox2.setEnabled(habilitar);    // Turno
+    jButton5.setEnabled(habilitar);      // Guardar
+}
+    
     private void consultarSalon() {
         String codigo = ComboUtil.valor(cmbBuscarSalon);
 
@@ -442,29 +451,44 @@ public class Salones extends javax.swing.JPanel {
             return;
         }
 
-        cargarFormulario(salon);
+codigoOriginal = salon.getCodigo();
+tblSalones.clearSelection();
+cargarFormulario(salon);
+habilitarEdicion(false);
     }
 
-    private void editarSalon() {
-        int fila = tblSalones.getSelectedRow();
+private void editarSalon() {
+    int fila = tblSalones.getSelectedRow();
 
-        if (fila == -1) {
-            JOptionPane.showMessageDialog(this,
-                    "Seleccione un salón de la tabla.");
-            return;
-        }
-
+    // Si seleccionaste una fila, abre ese salón.
+    if (fila != -1) {
         int filaModelo = tblSalones.convertRowIndexToModel(fila);
         String codigo = tblSalones.getModel()
                 .getValueAt(filaModelo, 1).toString();
 
         Salon salon = arregloSalones.buscarPorCodigo(codigo);
 
-        if (salon != null) {
-            cargarFormulario(salon);
-            codigoOriginal = salon.getCodigo();
+        if (salon == null) {
+            JOptionPane.showMessageDialog(this,
+                    "No se encontró el salón seleccionado.");
+            return;
         }
+
+        codigoOriginal = salon.getCodigo();
+        cargarFormulario(salon);
+        tblSalones.clearSelection();
     }
+
+    // Sin una fila seleccionada, usa el salón consultado.
+    if (codigoOriginal == null) {
+        JOptionPane.showMessageDialog(this,
+                "Consulte un salón o seleccione una fila de la tabla.");
+        return;
+    }
+
+    habilitarEdicion(true);
+    jTextField2.requestFocusInWindow();
+}
 
     private void eliminarSalon() {
         int fila = tblSalones.getSelectedRow();
@@ -512,6 +536,10 @@ public class Salones extends javax.swing.JPanel {
         cmbBuscarSalon.setSelectedIndex(0);
         jComboBox1.setSelectedIndex(0);
         jComboBox2.setSelectedIndex(0);
+        
+        codigoOriginal = null;
+tblSalones.clearSelection();
+habilitarEdicion(true);
     }
 
     private void cancelarOperacion() {

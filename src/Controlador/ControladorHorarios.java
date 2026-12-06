@@ -40,6 +40,7 @@ public class ControladorHorarios implements ActionListener {
         vista.cboCurso.addActionListener(e -> ProcesosparaHorarios.MostrarDocenteDelCurso(vista));
 
         ProcesosparaHorarios.LimpiarEntradas(vista);
+habilitarEdicion(true);
         lista.MostrarLista(vista.tblHorario, lista);
         cargarBuscador();
     }
@@ -48,36 +49,56 @@ public class ControladorHorarios implements ActionListener {
     public void actionPerformed(ActionEvent e) {
 
         if (e.getSource() == vista.btnConsultar) {
-            String codigoBuscado = ComboUtil.valor(vista.cboBuscarHorario);
+    String codigoBuscado = ComboUtil.valor(vista.cboBuscarHorario);
 
-            if (codigoBuscado.isEmpty()) {
-                encontrado = null;
-                lista.MostrarLista(vista.tblHorario, lista);
-                return;
-            }
+    // La opción "Todos los horarios" vuelve al formulario de registro.
+    if (codigoBuscado.isEmpty()) {
+        encontrado = null;
+        lista.MostrarLista(vista.tblHorario, lista);
+        vista.tblHorario.clearSelection();
+        ProcesosparaHorarios.LimpiarEntradas(vista);
+        habilitarEdicion(true);
+        return;
+    }
 
-            Nodo nodo = lista.BuscarPorCodigo(codigoBuscado);
+    Nodo nodo = lista.BuscarPorCodigo(codigoBuscado);
 
-            if (nodo == null) {
-                encontrado = null;
-                Mensaje.Mostrar("No se encontró un horario con el código " + codigoBuscado);
-                return;
-            }
+    if (nodo == null) {
+        Mensaje.Mostrar("No se encontró un horario con el código " + codigoBuscado);
+        return;
+    }
 
-            encontrado = nodo;
-            lista.MostrarHorarios(vista.tblHorario, new Horario[]{nodo.hor});
-            ProcesosparaHorarios.MostrarHorario(vista, nodo.hor);
+    encontrado = nodo;
+    lista.MostrarHorarios(vista.tblHorario, new Horario[]{nodo.hor});
+    vista.tblHorario.clearSelection();
+    ProcesosparaHorarios.MostrarHorario(vista, nodo.hor);
+    habilitarEdicion(false);
+}
+
+if (e.getSource() == vista.btnEditar) {
+    // Si elegiste una fila, abre el horario de esa fila.
+    if (vista.tblHorario.getSelectedRow() != -1) {
+        Nodo seleccionado = nodoSeleccionado();
+
+        if (seleccionado == null) {
+            Mensaje.Mostrar("No se encontró el horario seleccionado.");
+            return;
         }
 
-        if (e.getSource() == vista.btnEditar) {
-            Nodo seleccionado = nodoSeleccionado();
-            if (seleccionado == null) {
-                Mensaje.Mostrar("Seleccione un horario de la tabla");
-                return;
-            }
-            encontrado = seleccionado;
-            ProcesosparaHorarios.MostrarHorario(vista, encontrado.hor);
-        }
+        encontrado = seleccionado;
+        ProcesosparaHorarios.MostrarHorario(vista, encontrado.hor);
+        vista.tblHorario.clearSelection();
+    }
+
+    // Sin una fila seleccionada, usa el horario consultado.
+    if (encontrado == null) {
+        Mensaje.Mostrar("Consulte un horario o seleccione una fila de la tabla.");
+        return;
+    }
+
+    habilitarEdicion(true);
+    vista.cboDia.requestFocusInWindow();
+}
 
         if (e.getSource() == vista.btnEliminar) {
             Nodo aEliminar = nodoSeleccionado();
@@ -130,6 +151,7 @@ public class ControladorHorarios implements ActionListener {
         if (e.getSource() == vista.btnCancelar) {
             encontrado = null;
             ProcesosparaHorarios.LimpiarEntradas(vista);
+habilitarEdicion(true);
             vista.cboBuscarHorario.setSelectedIndex(0);
             lista.MostrarLista(vista.tblHorario, lista);
             vista.tblHorario.clearSelection();
@@ -149,9 +171,24 @@ public class ControladorHorarios implements ActionListener {
         return true;
     }
 
+    private void habilitarEdicion(boolean habilitar) {
+    vista.cboAnio.setEnabled(habilitar);
+    vista.cboGrado.setEnabled(habilitar);
+    vista.cboDia.setEnabled(habilitar);
+    vista.cboSalon.setEnabled(habilitar);
+    vista.cboCurso.setEnabled(habilitar);
+    vista.spHoraInicio.setEnabled(habilitar);
+    vista.spHoraFin.setEnabled(habilitar);
+    vista.btnGuardar.setEnabled(habilitar);
+
+    // El docente se asigna automáticamente según el curso.
+    vista.cboDocente.setEnabled(false);
+}
+    
     private void terminarOperacion() {
         lista.MostrarLista(vista.tblHorario, lista);
         ProcesosparaHorarios.LimpiarEntradas(vista);
+habilitarEdicion(true);
         cargarBuscador();
         vista.cboBuscarHorario.setSelectedIndex(0);
         encontrado = null;

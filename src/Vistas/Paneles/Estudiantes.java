@@ -503,6 +503,10 @@ public class Estudiantes extends javax.swing.JPanel {
         jTextField13.setText("");
         jComboBox2.setSelectedIndex(0);
         cmbBuscarEstudiante.setSelectedIndex(0);
+        
+        dniOriginal = null;
+tblEstudiantes.clearSelection();
+habilitarEdicion(true);
     }
 
     private void guardarEstudiante() {
@@ -591,6 +595,29 @@ public class Estudiantes extends javax.swing.JPanel {
 
     }
 
+    private void habilitarEdicion(boolean habilitar) {
+    // El DNI solo se puede escribir al registrar un estudiante nuevo.
+    jTextField1.setEditable(habilitar && dniOriginal == null);
+
+    // Datos del estudiante
+    jTextField2.setEditable(habilitar);  // Nombre
+    jTextField3.setEditable(habilitar);  // Apellido paterno
+    jTextField4.setEditable(habilitar);  // Apellido materno
+    txtFechaNac.setEditable(habilitar);
+    jComboBox1.setEnabled(habilitar);    // Sexo
+    jTextField6.setEditable(habilitar);  // Dirección
+
+    // Datos del apoderado
+    jTextField7.setEditable(habilitar);  // DNI
+    jTextField8.setEditable(habilitar);  // Teléfono
+    jTextField9.setEditable(habilitar);  // Nombre
+    jTextField10.setEditable(habilitar); // Apellido paterno
+    jTextField13.setEditable(habilitar); // Apellido materno
+    jComboBox2.setEnabled(habilitar);    // Parentesco
+
+    jButton5.setEnabled(habilitar);      // Guardar
+}
+    
     private void consultarEstudiante() {
         String dni = ComboUtil.valor(cmbBuscarEstudiante);
 
@@ -609,7 +636,10 @@ public class Estudiantes extends javax.swing.JPanel {
             return;
         }
 
-        cargarFormulario(estu);
+        dniOriginal = estu.getDni();
+tblEstudiantes.clearSelection();
+cargarFormulario(estu);
+habilitarEdicion(false);
 
         JOptionPane.showMessageDialog(this,
                 "Estudiante encontrado correctamente.");
@@ -632,17 +662,11 @@ public class Estudiantes extends javax.swing.JPanel {
         jComboBox2.setSelectedItem(estudiante.getParentesco());
     }
 
-    private void editarEstudiante() {
-        int fila = tblEstudiantes.getSelectedRow();
+private void editarEstudiante() {
+    int fila = tblEstudiantes.getSelectedRow();
 
-        if (fila == -1) {
-            JOptionPane.showMessageDialog(
-                    this,
-                    "Seleccione un estudiante de la tabla."
-            );
-            return;
-        }
-
+    // Si seleccionaste una fila, carga al estudiante de esa fila.
+    if (fila != -1) {
         int filaModelo = tblEstudiantes.convertRowIndexToModel(fila);
         String dni = tblEstudiantes.getModel()
                 .getValueAt(filaModelo, 1).toString();
@@ -650,17 +674,26 @@ public class Estudiantes extends javax.swing.JPanel {
         Estudiante estudiante = arregloEstudiantes.buscarPorDni(dni);
 
         if (estudiante == null) {
-            JOptionPane.showMessageDialog(
-                    this,
-                    "No se encontró el estudiante seleccionado."
-            );
+            JOptionPane.showMessageDialog(this,
+                    "No se encontró al estudiante seleccionado.");
             return;
         }
 
-        cargarFormulario(estudiante);
         dniOriginal = estudiante.getDni();
-        jTextField1.setEditable(false);
+        cargarFormulario(estudiante);
+        tblEstudiantes.clearSelection();
     }
+
+    // Sin una fila seleccionada, usa al estudiante consultado.
+    if (dniOriginal == null) {
+        JOptionPane.showMessageDialog(this,
+                "Consulte un estudiante o seleccione una fila de la tabla.");
+        return;
+    }
+
+    habilitarEdicion(true);
+    jTextField2.requestFocusInWindow();
+}
 
     private void eliminarEstudiante() {
         int fila = tblEstudiantes.getSelectedRow();
