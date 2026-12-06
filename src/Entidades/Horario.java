@@ -19,7 +19,7 @@ public class Horario implements Serializable {
     }
 
     public Object[] Registro(int num) {
-        Object[] fila = {num, anio, grado, codigoSalon, codigoCurso, dniDocente, dia, horaInicio, horaFin};
+        Object[] fila = {num, codigo, anio, grado, codigoSalon, codigoCurso, dniDocente, dia, horaInicio, horaFin};
         return fila;
     }
 

@@ -35,6 +35,33 @@ public class Cursos extends javax.swing.JPanel {
         jButton2.addActionListener(e -> consultarCurso());
         jButton3.addActionListener(e -> eliminarCurso());
         jButton4.addActionListener(e -> editarCurso());
+
+        // Al hacer clic en una fila, se muestran sus datos bloqueados
+        tblEstudiantes.getSelectionModel().addListSelectionListener(e -> {
+            if (!e.getValueIsAdjusting()) {
+                mostrarCursoSeleccionado();
+            }
+        });
+    }
+
+    // Carga en el formulario (bloqueado) el curso de la fila seleccionada
+    private void mostrarCursoSeleccionado() {
+        int fila = tblEstudiantes.getSelectedRow();
+        if (fila == -1) {
+            return;   // se limpió la selección: no hacer nada
+        }
+        int filaModelo = tblEstudiantes.convertRowIndexToModel(fila);
+        String codigo = tblEstudiantes.getModel().getValueAt(filaModelo, 1).toString();
+
+        Curso curso = arregloCursos.buscarPorCodigo(codigo);
+        if (curso == null) {
+            return;
+        }
+
+        codigoOriginal = curso.getCodigo();
+        cargarFormulario(curso);
+        ComboUtil.seleccionar(cmbBuscarCurso, codigoOriginal);
+        habilitarEdicion(false);
     }
 
     private void configurarTabla() {
@@ -156,13 +183,13 @@ public class Cursos extends javax.swing.JPanel {
     }
 
     private void habilitarEdicion(boolean habilitar) {
-    jTextField5.setEditable(habilitar); // Nombre del curso
-    jComboBox3.setEnabled(habilitar);   // Grado
-    jSpinner1.setEnabled(habilitar);    // Horas semanales
-    cmbDocente.setEnabled(habilitar);   // Docente asignado
-    jButton5.setEnabled(habilitar);     // Guardar
-}
-    
+        jTextField5.setEditable(habilitar); // Nombre del curso
+        jComboBox3.setEnabled(habilitar);   // Grado
+        jSpinner1.setEnabled(habilitar);    // Horas semanales
+        cmbDocente.setEnabled(habilitar);   // Docente asignado
+        jButton5.setEnabled(habilitar);     // Guardar
+    }
+
     private void consultarCurso() {
         String codigo = ComboUtil.valor(cmbBuscarCurso);
 
@@ -181,48 +208,26 @@ public class Cursos extends javax.swing.JPanel {
             return;
         }
 
-codigoOriginal = curso.getCodigo();
-tblEstudiantes.clearSelection();
-cargarFormulario(curso);
-habilitarEdicion(false);
+        codigoOriginal = curso.getCodigo();
+        tblEstudiantes.clearSelection();
+        cargarFormulario(curso);
+        habilitarEdicion(false);
 
         JOptionPane.showMessageDialog(this,
                 "Curso encontrado correctamente.");
     }
 
-private void editarCurso() {
-    int fila = tblEstudiantes.getSelectedRow();
-
-    // Si seleccionaste una fila, abre el curso de esa fila.
-    if (fila != -1) {
-        int filaModelo = tblEstudiantes.convertRowIndexToModel(fila);
-        String codigo = tblEstudiantes.getModel()
-                .getValueAt(filaModelo, 1).toString();
-
-        Curso curso = arregloCursos.buscarPorCodigo(codigo);
-
-        if (curso == null) {
+    // Los datos ya están cargados (por clic en la tabla o por Consultar):
+    // Editar solo desbloquea los campos
+    private void editarCurso() {
+        if (codigoOriginal == null) {
             JOptionPane.showMessageDialog(this,
-                    "No se encontró el curso seleccionado.");
+                    "Seleccione un curso de la tabla o consúltelo primero.");
             return;
         }
-
-        codigoOriginal = curso.getCodigo();
-        cargarFormulario(curso);
-        tblEstudiantes.clearSelection();
+        habilitarEdicion(true);
+        jTextField5.requestFocusInWindow();
     }
-
-    // Sin una fila seleccionada, usa el curso que consultaste.
-    if (codigoOriginal == null) {
-        JOptionPane.showMessageDialog(this,
-                "Consulte un curso o seleccione una fila de la tabla.");
-        return;
-    }
-
-    habilitarEdicion(true);
-    jTextField5.requestFocusInWindow();
-}
-
 
     private void eliminarCurso() {
         int fila = tblEstudiantes.getSelectedRow();
@@ -270,17 +275,17 @@ private void editarCurso() {
         ComboUtil.seleccionar(cmbDocente, curso.getDniDocente());
     }
 
-private void limpiarFormulario() {
-    jTextField5.setText("");
-    jComboBox3.setSelectedIndex(0);
-    jSpinner1.setValue(0);
-    cmbDocente.setSelectedIndex(0);
-    cmbBuscarCurso.setSelectedIndex(0);
+    private void limpiarFormulario() {
+        jTextField5.setText("");
+        jComboBox3.setSelectedIndex(0);
+        jSpinner1.setValue(0);
+        cmbDocente.setSelectedIndex(0);
+        cmbBuscarCurso.setSelectedIndex(0);
 
-    codigoOriginal = null;
-    tblEstudiantes.clearSelection();
-    habilitarEdicion(true);
-}
+        codigoOriginal = null;
+        tblEstudiantes.clearSelection();
+        habilitarEdicion(true);
+    }
 
     private void cancelarOperacion() {
         limpiarFormulario();

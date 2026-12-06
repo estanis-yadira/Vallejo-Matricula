@@ -32,63 +32,73 @@ public class ControladorDocentes implements ActionListener {
         vista.btnCancelar.addActionListener(this);
         vista.btnEditar.addActionListener(this);
 
+        // Al hacer clic en una fila, se muestran sus datos bloqueados
+        vista.tblDocente.getSelectionModel().addListSelectionListener(e -> {
+            if (!e.getValueIsAdjusting()) {
+                mostrarDocenteSeleccionado();
+            }
+        });
+
         ProcesosparaDocentes.LimpiarEntradas(vista);
         lista.MostrarLista(vista.tblDocente, lista);
         cargarBuscador();
+    }
+
+    // Carga en el formulario (bloqueado) al docente de la fila seleccionada
+    private void mostrarDocenteSeleccionado() {
+        int fila = vista.tblDocente.getSelectedRow();
+        if (fila == -1) {
+            return;   // se limpió la selección: no hacer nada
+        }
+        int filaModelo = vista.tblDocente.convertRowIndexToModel(fila);
+        String dni = vista.tblDocente.getModel().getValueAt(filaModelo, 1).toString();
+
+        Nodo nodo = lista.BuscarDocente(dni);
+        if (nodo == null) {
+            return;
+        }
+
+        encontrado = nodo;
+        ProcesosparaDocentes.MostrarDocentes(vista, nodo.doc);
+        ComboUtil.seleccionar(vista.cboBuscarDocente, dni);
+        habilitarEdicion(false);
     }
 
     @Override
     public void actionPerformed(ActionEvent e) {
 
         if (e.getSource() == vista.btnConsultar) {
-    String dniBuscado = ComboUtil.valor(vista.cboBuscarDocente);
+            String dniBuscado = ComboUtil.valor(vista.cboBuscarDocente);
 
-    if (dniBuscado.isEmpty()) {
-        Mensaje.Mostrar("Seleccione un docente para consultar");
-        return;
-    }
+            if (dniBuscado.isEmpty()) {
+                Mensaje.Mostrar("Seleccione un docente para consultar");
+                return;
+            }
 
-    Docente docenteEncontrado = arreglo.buscarPorDni(dniBuscado);
-    Nodo nodo = lista.BuscarDocente(dniBuscado);
+            Docente docenteEncontrado = arreglo.buscarPorDni(dniBuscado);
+            Nodo nodo = lista.BuscarDocente(dniBuscado);
 
-    if (docenteEncontrado == null || nodo == null) {
-        Mensaje.Mostrar("No se encontró al docente seleccionado");
-        return;
-    }
+            if (docenteEncontrado == null || nodo == null) {
+                Mensaje.Mostrar("No se encontró al docente seleccionado");
+                return;
+            }
 
-    encontrado = nodo;
-    vista.tblDocente.clearSelection();
-    ProcesosparaDocentes.MostrarDocentes(vista, docenteEncontrado);
-    habilitarEdicion(false);
-}
-
-        if (e.getSource() == vista.btnEditar) {
-    int fila = vista.tblDocente.getSelectedRow();
-
-    // Si seleccionaste una fila, carga ese docente.
-    if (fila != -1) {
-        String dni = vista.tblDocente.getValueAt(fila, 1).toString();
-        Nodo seleccionado = lista.BuscarDocente(dni);
-
-        if (seleccionado == null) {
-            Mensaje.Mostrar("No se encontró al docente seleccionado");
-            return;
+            encontrado = nodo;
+            vista.tblDocente.clearSelection();
+            ProcesosparaDocentes.MostrarDocentes(vista, docenteEncontrado);
+            habilitarEdicion(false);
         }
 
-        encontrado = seleccionado;
-        ProcesosparaDocentes.MostrarDocentes(vista, encontrado.doc);
-        vista.tblDocente.clearSelection();
-    }
-
-    // Sin una fila seleccionada, usa el docente que consultaste.
-    if (encontrado == null) {
-        Mensaje.Mostrar("Consulte un docente o seleccione una fila de la tabla");
-        return;
-    }
-
-    habilitarEdicion(true);
-    vista.txtNombreDocente.requestFocusInWindow();
-}
+        // Los datos ya están cargados (por clic en la tabla o por Consultar):
+        // Editar solo desbloquea los campos
+        if (e.getSource() == vista.btnEditar) {
+            if (encontrado == null) {
+                Mensaje.Mostrar("Seleccione un docente de la tabla o consúltelo primero");
+                return;
+            }
+            habilitarEdicion(true);
+            vista.txtNombreDocente.requestFocusInWindow();
+        }
 
         if (e.getSource() == vista.btnEliminar) {
             if (encontrado != null) {
@@ -100,7 +110,7 @@ public class ControladorDocentes implements ActionListener {
                     AlmacenarDocentes.Guardar(lista);
                     lista.MostrarLista(vista.tblDocente, lista);   // <- refrescar
                     ProcesosparaDocentes.LimpiarEntradas(vista);
-                        habilitarEdicion(true);
+                    habilitarEdicion(true);
                     cargarBuscador();
                     encontrado = null;
                 }
@@ -135,7 +145,7 @@ public class ControladorDocentes implements ActionListener {
                 AlmacenarDocentes.Guardar(lista);
                 lista.MostrarLista(vista.tblDocente, lista);
                 ProcesosparaDocentes.LimpiarEntradas(vista);
-                    habilitarEdicion(true);
+                habilitarEdicion(true);
                 cargarBuscador();
                 encontrado = null;
 
@@ -147,23 +157,25 @@ public class ControladorDocentes implements ActionListener {
         if (e.getSource() == vista.btnCancelar) {
             encontrado = null;
             ProcesosparaDocentes.LimpiarEntradas(vista);
-                habilitarEdicion(true);
+            habilitarEdicion(true);
             vista.cboBuscarDocente.setSelectedIndex(0);
             vista.tblDocente.clearSelection();
         }
     }
-private void habilitarEdicion(boolean habilitar) {
-    vista.txtDniDocente.setEditable(habilitar);
-    vista.txtNombreDocente.setEditable(habilitar);
-    vista.txtApellidoDocente.setEditable(habilitar);
-    vista.txtApellido2Docente.setEditable(habilitar);
-    vista.txtEspecialidad.setEditable(habilitar);
-    vista.txtCorreo.setEditable(habilitar);
-    vista.txtTelefono.setEditable(habilitar);
-    vista.txtDireccion.setEditable(habilitar);
 
-    vista.btnGuardar.setEnabled(habilitar);
-}
+    private void habilitarEdicion(boolean habilitar) {
+        vista.txtDniDocente.setEditable(habilitar);
+        vista.txtNombreDocente.setEditable(habilitar);
+        vista.txtApellidoDocente.setEditable(habilitar);
+        vista.txtApellido2Docente.setEditable(habilitar);
+        vista.txtEspecialidad.setEditable(habilitar);
+        vista.txtCorreo.setEditable(habilitar);
+        vista.txtTelefono.setEditable(habilitar);
+        vista.txtDireccion.setEditable(habilitar);
+
+        vista.btnGuardar.setEnabled(habilitar);
+    }
+
     // Llena el combo con los docentes guardados y lo deja en "Seleccione un docente"
     private void cargarBuscador() {
         ComboUtil.cargar(vista.cboBuscarDocente, Catalogos.docentes(), "Seleccione un docente");

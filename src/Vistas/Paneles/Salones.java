@@ -39,6 +39,13 @@ public class Salones extends javax.swing.JPanel {
         jButton2.addActionListener(e -> consultarSalon());
         jButton3.addActionListener(e -> eliminarSalon());
         jButton4.addActionListener(e -> editarSalon());
+
+        // Al hacer clic en una fila, se muestran sus datos bloqueados
+        tblSalones.getSelectionModel().addListSelectionListener(e -> {
+            if (!e.getValueIsAdjusting()) {
+                mostrarSalonSeleccionado();
+            }
+        });
     }
 
     /**
@@ -149,14 +156,8 @@ public class Salones extends javax.swing.JPanel {
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addComponent(jLabel7)
                         .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                            .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addComponent(jComboBox2, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addComponent(jButton6, javax.swing.GroupLayout.PREFERRED_SIZE, 84, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addComponent(jButton5, javax.swing.GroupLayout.PREFERRED_SIZE, 106, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                             .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel1Layout.createSequentialGroup()
                                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                     .addComponent(jLabel3)
@@ -171,9 +172,17 @@ public class Salones extends javax.swing.JPanel {
                                     .addComponent(jSpinner1, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE))
                                 .addGap(18, 18, 18)
                                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(jTextField4, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(jLabel6))))
-                        .addGap(0, 18, Short.MAX_VALUE))))
+                                    .addGroup(jPanel1Layout.createSequentialGroup()
+                                        .addComponent(jLabel6)
+                                        .addGap(0, 122, Short.MAX_VALUE))
+                                    .addComponent(jTextField4)))
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addComponent(jComboBox2, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(jButton6, javax.swing.GroupLayout.PREFERRED_SIZE, 84, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(jButton5, javax.swing.GroupLayout.PREFERRED_SIZE, 106, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addGap(12, 12, 12))))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -323,6 +332,26 @@ public class Salones extends javax.swing.JPanel {
     private javax.swing.JTable tblSalones;
     // End of variables declaration//GEN-END:variables
 
+    // Carga en el formulario (bloqueado) el salón de la fila seleccionada
+    private void mostrarSalonSeleccionado() {
+        int fila = tblSalones.getSelectedRow();
+        if (fila == -1) {
+            return;   // se limpió la selección: no hacer nada
+        }
+        int filaModelo = tblSalones.convertRowIndexToModel(fila);
+        String codigo = tblSalones.getModel().getValueAt(filaModelo, 1).toString();
+
+        Salon salon = arregloSalones.buscarPorCodigo(codigo);
+        if (salon == null) {
+            return;
+        }
+
+        codigoOriginal = salon.getCodigo();
+        cargarFormulario(salon);
+        ComboUtil.seleccionar(cmbBuscarSalon, codigoOriginal);
+        habilitarEdicion(false);
+    }
+
     private void configurarTabla() {
         DefaultTableModel modelo = new DefaultTableModel(
                 new Object[]{"N.º", "Código", "Grado", "Sección",
@@ -425,14 +454,14 @@ public class Salones extends javax.swing.JPanel {
     }
 
     private void habilitarEdicion(boolean habilitar) {
-    jComboBox1.setEnabled(habilitar);    // Grado
-    jTextField2.setEditable(habilitar);  // Sección
-    jSpinner1.setEnabled(habilitar);     // Capacidad
-    jTextField4.setEditable(habilitar);  // Aula o piso
-    jComboBox2.setEnabled(habilitar);    // Turno
-    jButton5.setEnabled(habilitar);      // Guardar
-}
-    
+        jComboBox1.setEnabled(habilitar);    // Grado
+        jTextField2.setEditable(habilitar);  // Sección
+        jSpinner1.setEnabled(habilitar);     // Capacidad
+        jTextField4.setEditable(habilitar);  // Aula o piso
+        jComboBox2.setEnabled(habilitar);    // Turno
+        jButton5.setEnabled(habilitar);      // Guardar
+    }
+
     private void consultarSalon() {
         String codigo = ComboUtil.valor(cmbBuscarSalon);
 
@@ -451,44 +480,23 @@ public class Salones extends javax.swing.JPanel {
             return;
         }
 
-codigoOriginal = salon.getCodigo();
-tblSalones.clearSelection();
-cargarFormulario(salon);
-habilitarEdicion(false);
+        codigoOriginal = salon.getCodigo();
+        tblSalones.clearSelection();
+        cargarFormulario(salon);
+        habilitarEdicion(false);
     }
 
-private void editarSalon() {
-    int fila = tblSalones.getSelectedRow();
-
-    // Si seleccionaste una fila, abre ese salón.
-    if (fila != -1) {
-        int filaModelo = tblSalones.convertRowIndexToModel(fila);
-        String codigo = tblSalones.getModel()
-                .getValueAt(filaModelo, 1).toString();
-
-        Salon salon = arregloSalones.buscarPorCodigo(codigo);
-
-        if (salon == null) {
+    // Los datos ya están cargados (por clic en la tabla o por Consultar):
+    // Editar solo desbloquea los campos
+    private void editarSalon() {
+        if (codigoOriginal == null) {
             JOptionPane.showMessageDialog(this,
-                    "No se encontró el salón seleccionado.");
+                    "Seleccione un salón de la tabla o consúltelo primero.");
             return;
         }
-
-        codigoOriginal = salon.getCodigo();
-        cargarFormulario(salon);
-        tblSalones.clearSelection();
+        habilitarEdicion(true);
+        jTextField2.requestFocusInWindow();
     }
-
-    // Sin una fila seleccionada, usa el salón consultado.
-    if (codigoOriginal == null) {
-        JOptionPane.showMessageDialog(this,
-                "Consulte un salón o seleccione una fila de la tabla.");
-        return;
-    }
-
-    habilitarEdicion(true);
-    jTextField2.requestFocusInWindow();
-}
 
     private void eliminarSalon() {
         int fila = tblSalones.getSelectedRow();
@@ -536,10 +544,10 @@ private void editarSalon() {
         cmbBuscarSalon.setSelectedIndex(0);
         jComboBox1.setSelectedIndex(0);
         jComboBox2.setSelectedIndex(0);
-        
+
         codigoOriginal = null;
-tblSalones.clearSelection();
-habilitarEdicion(true);
+        tblSalones.clearSelection();
+        habilitarEdicion(true);
     }
 
     private void cancelarOperacion() {

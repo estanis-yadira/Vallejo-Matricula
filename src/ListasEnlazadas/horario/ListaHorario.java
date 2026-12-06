@@ -18,7 +18,7 @@ public class ListaHorario implements Serializable {
         ini = fin = null;
     }
 
-    public static final String[] TITULOS = {"N.º", "Año", "Grado", "Salón", "Curso", "DNI Docente", "Día", "Hora Inicio", "Hora Fin"};
+    public static final String[] TITULOS = {"N.º","Código", "Año", "Grado", "Salón", "Curso", "DNI Docente", "Día", "Hora Inicio", "Hora Fin"};
 
     public Nodo BuscarPorCodigo(String codigo) {
         Nodo aux = ini;
